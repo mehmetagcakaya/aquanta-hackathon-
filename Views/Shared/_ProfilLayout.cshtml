@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>AQUANTA - User Profile</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#a7edff",
+                        "primary-container": "#00b4d8",
+                        "outline-variant": "#3d494d",
+                        "primary-fixed": "#b3ebff",
+                        "on-secondary-fixed": "#001f25",
+                        "surface-container-low": "#121d27",
+                        "surface-tint": "#4cd6fb",
+                        "on-tertiary-container": "#323b51",
+                        "on-primary-container": "#00414f",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#121b30",
+                        "on-surface-variant": "#bcc9ce",
+                        "surface-container": "#16212b",
+                        "secondary": "#58d6f1",
+                        "primary-fixed-dim": "#4cd6fb",
+                        "surface-container-highest": "#2b3641",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "on-secondary": "#00363f",
+                        "surface-bright": "#303a46",
+                        "surface": "#09141e",
+                        "tertiary-container": "#9ca5bf",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "on-background": "#d8e3f2",
+                        "on-tertiary-fixed-variant": "#3d465d",
+                        "on-secondary-container": "#003640",
+                        "on-error": "#690005",
+                        "background": "#09141e",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#00677d",
+                        "inverse-surface": "#d8e3f2",
+                        "surface-dim": "#09141e",
+                        "on-primary": "#003642",
+                        "tertiary": "#bdc6e1",
+                        "error-container": "#93000a",
+                        "secondary-container": "#00a7c0",
+                        "tertiary-fixed-dim": "#bdc6e1",
+                        "on-primary-fixed": "#001f27",
+                        "surface-container-lowest": "#050f19",
+                        "surface-variant": "#2b3641",
+                        "surface-container-high": "#202b36",
+                        "on-tertiary": "#273046",
+                        "primary": "#4cd6fb",
+                        "tertiary-fixed": "#d9e2fe",
+                        "on-surface": "#d8e3f2",
+                        "inverse-on-surface": "#27313c",
+                        "outline": "#869398",
+                        "on-secondary-fixed-variant": "#004e5b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "unit": "8px",
+                        "stack-sm": "12px",
+                        "container-padding": "24px",
+                        "stack-lg": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Space Grotesk"],
+                        "body-md": ["Manrope"],
+                        "h2": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h1": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "h2": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "h3": ["24px", { "lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #040D21; /* Overriding to meet specific requirement */
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel:hover {
+            border-color: rgba(0, 180, 216, 0.5);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.1);
+        }
+        .neon-text {
+            color: #00b4d8;
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.6);
+        }
+        .neon-border {
+            border-color: #00b4d8;
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.4), inset 0 0 10px rgba(0, 180, 216, 0.2);
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #00B4D8 0%, #48CAE4 100%);
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.4);
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 0 25px rgba(0, 180, 216, 0.6);
+            transform: scale(1.02);
+        }
+        .input-dark {
+            background-color: #020813 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+        }
+        .input-dark:focus {
+            border-color: #00b4d8 !important;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.3), inset 0 0 5px rgba(0, 180, 216, 0.2) !important;
+            outline: none !important;
+        }
+        .orb-progress {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 180, 216, 0.2) 0%, rgba(0, 180, 216, 0) 70%);
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+    @await Html.PartialAsync("_PostLoginHeader")
+
+    @RenderBody()
+
+    <footer class="w-full flex flex-col md:flex-row justify-between items-center px-12 py-8 bg-slate-950/80 backdrop-blur-md border-t border-cyan-900/30 font-space-grotesk text-[10px] uppercase tracking-widest z-40 relative">
+        <span class="text-cyan-500 mb-4 md:mb-0">© 2024 AQUANTA • THE FUTURE IS RADIANT</span>
+        <div class="flex gap-6">
+            <a class="text-slate-500 hover:text-cyan-400 transition-all" href="#">System Status</a>
+            <a class="text-slate-500 hover:text-cyan-400 transition-all" href="#">Neural Link API</a>
+            <a class="text-slate-500 hover:text-cyan-400 transition-all" href="#">Protocol Support</a>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-[100] flex flex-col items-end">
+        <!-- Chat Window -->
+        <div id="chatbot-window" class="hidden mb-4 w-80 h-96 glass-panel rounded-2xl flex flex-col overflow-hidden transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+            <!-- Header -->
+            <div class="bg-primary-container/20 p-3 flex justify-between items-center border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-cyan-400">robot_2</span>
+                    <span class="font-h3 text-sm font-bold text-cyan-300">AQUANTA Asistan</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-slate-400 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+            <!-- Messages Area -->
+            <div id="chatbot-messages" class="flex-1 p-3 overflow-y-auto flex flex-col gap-3 font-body-md text-sm">
+                <div class="bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] text-slate-200 border border-white/5">
+                    Merhaba! Size nasıl yardımcı olabilirim?
+                </div>
+            </div>
+            <!-- Input Area -->
+            <div class="p-3 border-t border-white/10 bg-black/40 flex gap-2">
+                <input type="text" id="chatbot-input" placeholder="Mesajınızı yazın..." class="flex-1 !bg-[#020813] !text-white border border-white/10 rounded-full px-3 py-1.5 text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400" onkeypress="window.handleChatKeyPress(event)" />
+                <button onclick="window.sendChatMessage()" class="bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/40 transition-colors p-1.5 rounded-full flex items-center justify-center border border-cyan-500/30">
+                    <span class="material-symbols-outlined text-sm">send</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Toggle Button -->
+        <button onclick="toggleChatbot()" class="btn-gradient w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg relative group">
+            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">chat</span>
+        </button>
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+            authDomain: "aquanta-88a8b.firebaseapp.com",
+            projectId: "aquanta-88a8b",
+            storageBucket: "aquanta-88a8b.firebasestorage.app",
+            messagingSenderId: "141012428357",
+            appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+            measurementId: "G-3D17C9QRL7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        function toggleNotifications() {
+            const box = document.getElementById('notification-box');
+            if (box) box.classList.toggle('hidden');
+        }
+
+        // Dışarı tıklandığında kapat
+        window.addEventListener('click', function(e) {
+            const box = document.getElementById('notification-box');
+            const btn = e.target.closest('button');
+            if (box && !box.contains(e.target) && (!btn || !btn.onclick || !btn.onclick.toString().includes('toggleNotifications'))) {
+                box.classList.add('hidden');
+            }
+        });
+
+        window.handleLogout = async function() {
+            if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+                try {
+                    await fetch('/Auth/ClearSession', { method: 'POST' });
+                    await signOut(auth);
+                    window.location.replace("/");
+                } catch (e) {
+                    window.location.replace("/");
+                }
+            }
+        };
+
+        // Oturum kontrolü
+        const serverSession = '@Context.Session.GetString("IsLoggedIn")';
+        if (serverSession !== "true") {
+            window.location.replace("/Auth/GirisYap");
+        }
+
+        // Make toggleNotifications global
+        window.toggleNotifications = toggleNotifications;
+
+        // Chatbot Logic
+        window.toggleChatbot = function() {
+            const chatWindow = document.getElementById('chatbot-window');
+            if (chatWindow) chatWindow.classList.toggle('hidden');
+        };
+
+        window.handleChatKeyPress = function(e) {
+            if (e.key === 'Enter') {
+                window.sendChatMessage();
+            }
+        };
+
+        window.sendChatMessage = async function() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatbot-messages');
+
+            // Add user message to UI
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'bg-cyan-500/20 p-2 rounded-lg rounded-tr-none self-end max-w-[85%] text-cyan-100 border border-cyan-500/30';
+            userMsgDiv.textContent = message;
+            messagesContainer.appendChild(userMsgDiv);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Add typing indicator
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'chatbot-typing';
+            typingDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start text-slate-400 border border-white/5 text-xs';
+            typingDiv.textContent = 'Yazıyor...';
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            try {
+                const response = await fetch('/api/Chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    document.getElementById('chatbot-typing')?.remove();
+
+                    // Add bot message to UI
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] text-slate-200 border border-white/5 whitespace-pre-wrap';
+                    botMsgDiv.textContent = data.answer;
+                    messagesContainer.appendChild(botMsgDiv);
+                } else {
+                    throw new Error('Server error');
+                }
+            } catch (error) {
+                document.getElementById('chatbot-typing')?.remove();
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-red-500/20 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] text-red-200 border border-red-500/30 text-xs';
+                errorDiv.textContent = 'Bağlantı hatası oluştu.';
+                messagesContainer.appendChild(errorDiv);
+            }
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        };
+    </script>
+</body>
+</html>

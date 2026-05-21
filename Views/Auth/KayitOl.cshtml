@@ -1,0 +1,354 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AQUANTA - Kayıt Ol</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .role-active {
+            background-color: rgba(0, 180, 216, 0.2) !important;
+            border-color: rgba(0, 180, 216, 0.4) !important;
+            color: #4cd6fb !important;
+            box-shadow: 0 0 10px rgba(0, 180, 216, 0.15) !important;
+        }
+
+        .role-inactive {
+            background-color: rgba(43, 54, 65, 0.5) !important;
+            border-color: rgba(255, 255, 255, 0.05) !important;
+            color: #bcc9ce !important;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#9ca5bf",
+                        "inverse-on-surface": "#27313c",
+                        "on-tertiary-container": "#323b51",
+                        "primary-fixed-dim": "#4cd6fb",
+                        "tertiary-fixed": "#d9e2fe",
+                        "on-error": "#690005",
+                        "surface-container-high": "#202b36",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "on-surface": "#d8e3f2",
+                        "on-primary": "#003642",
+                        "surface-tint": "#4cd6fb",
+                        "primary": "#4cd6fb",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#b3ebff",
+                        "surface-container-highest": "#2b3641",
+                        "on-surface-variant": "#bcc9ce",
+                        "background": "#09141e",
+                        "secondary-fixed": "#a7edff",
+                        "surface-bright": "#303a46",
+                        "on-primary-fixed": "#001f27",
+                        "secondary": "#58d6f1",
+                        "on-secondary-fixed": "#001f25",
+                        "on-tertiary-fixed-variant": "#3d465d",
+                        "outline": "#869398",
+                        "inverse-primary": "#00677d",
+                        "tertiary": "#bdc6e1",
+                        "surface-container": "#16212b",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#00363f",
+                        "surface-dim": "#09141e",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#bdc6e1",
+                        "outline-variant": "#3d494d",
+                        "surface-variant": "#2b3641",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "on-background": "#d8e3f2",
+                        "secondary-container": "#00a7c0",
+                        "surface-container-lowest": "#050f19",
+                        "on-tertiary": "#273046",
+                        "primary-container": "#00b4d8",
+                        "surface": "#09141e",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "on-primary-container": "#00414f",
+                        "on-secondary-container": "#003640",
+                        "inverse-surface": "#d8e3f2",
+                        "on-tertiary-fixed": "#121b30",
+                        "surface-container-low": "#121d27"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "12px",
+                        "unit": "8px",
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "stack-lg": "48px",
+                        "stack-md": "24px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Space Grotesk"],
+                        "h2": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "h3": ["Space Grotesk"],
+                        "h1": ["Space Grotesk"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "700" }],
+                        "h2": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0.01em", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0.01em", fontWeight: "400" }],
+                        "h3": ["24px", { lineHeight: "1.3", letterSpacing: "0em", fontWeight: "500" }],
+                        "h1": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden flex items-center justify-center font-body-md text-body-md">
+    <div class="fixed inset-0 z-0 opacity-20 pointer-events-none mix-blend-screen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAT3kSqs_W6uIKcUfDZkUC4K5TJVK4cjKWuvJ_URmRD9-c_VwpzqTxYHt1TbeELl3g-PDDiC-_lHsuE5si6XhKcWoa8UAm4vYXH63_b8Os1H_q0Ho_IsETR_QZaAqTH3gTQxa4T3EDrG2V3KuxdmxE8dVZE64P-G-mSzoiiHV4SvJKFvW8EOpfOyWi3q-8077mXwIOZZ-nilpd8Iyv82Kt3dGAsZFJCR2OsyKXdkAH52VKbgZICUewhkc77EnAoKG3w4ZUZ39ypy3s'); background-size: cover; background-position: center;">
+    </div>
+    <div class="fixed top-[-20%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary-container/10 blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-secondary/10 blur-[100px] pointer-events-none z-0"></div>
+    <main class="relative z-10 w-full max-w-[520px] p-container-padding">
+        <div class="bg-surface-container-low/40 backdrop-blur-[24px] border border-white/5 rounded-2xl p-8 md:p-10 shadow-[0_0_50px_rgba(0,180,216,0.1)] relative overflow-hidden group">
+            <div class="absolute inset-0 border border-primary/0 rounded-2xl group-hover:border-primary/30 transition-colors duration-500 pointer-events-none"></div>
+            <div class="text-center mb-10">
+                <a asp-controller="Home" asp-action="Index">
+                    <img alt="AQUANTA Logo" class="h-12 mx-auto mb-6 w-auto object-contain transition-all duration-300 drop-shadow-[0_0_15px_rgba(76,214,251,0.4)]" src="/img/logo.png" />
+                </a>
+                <h1 class="font-h2 text-h2 text-on-surface mb-2 tracking-tight">Eko-Sisteme Katılın</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">Sürdürülebilir bir gelecek için ilk adımı atın.</p>
+            </div>
+            <div class="flex rounded-full bg-surface-container-lowest/80 p-1.5 mb-8 border border-white/5 shadow-inner">
+                <button class="flex-1 rounded-full py-2.5 bg-primary-container text-on-primary-container font-label-caps text-label-caps shadow-[0_0_15px_rgba(0,180,216,0.3)] transition-all">Kayıt Ol</button>
+                <a asp-controller="Auth" asp-action="GirisYap" class="flex-1 rounded-full py-2.5 text-on-surface-variant font-label-caps text-label-caps hover:text-on-surface transition-all text-center">Giriş Yap</a>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-8">
+                <button type="button" onclick="selectRole('Vatandaş', this)" class="role-btn py-3 rounded-xl role-active font-label-caps text-label-caps transition-all flex flex-col items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[20px]">home</span>
+                    Ev/Vatandaş
+                </button>
+                <button type="button" onclick="selectRole('Çiftçi', this)" class="role-btn py-3 rounded-xl role-inactive font-label-caps text-label-caps transition-all flex flex-col items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[20px]">agriculture</span>
+                    Çiftçi
+                </button>
+                <button type="button" onclick="selectRole('İşletme', this)" class="role-btn py-3 rounded-xl role-inactive font-label-caps text-label-caps transition-all flex flex-col items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[20px]">domain</span>
+                    İşletme
+                </button>
+            </div>
+            <form id="registerForm" class="space-y-5">
+                <input type="hidden" name="rol" id="selected-role" value="Vatandaş" />
+                
+                <div class="relative group/input">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within/input:text-primary transition-colors">person</span>
+                    <input required name="adSoyad" class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl py-3.5 pl-12 pr-4 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.2)]" placeholder="Ad Soyad / Kurum Adı" type="text" />
+                </div>
+                <div class="relative group/input">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within/input:text-primary transition-colors">mail</span>
+                    <input required name="email" class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl py-3.5 pl-12 pr-4 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.2)]" placeholder="E-Posta Adresi" type="email" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="relative group/input">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within/input:text-primary transition-colors">map</span>
+                        <select required id="ilce-select" name="ilce" class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/50 rounded-xl py-3.5 pl-12 pr-10 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.2)] cursor-pointer">
+                            <option disabled="" selected="" value="">İlçe Seçiniz</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
+                    <div class="relative group/input">
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within/input:text-primary transition-colors">location_on</span>
+                        <select required id="mahalle-select" name="mahalle" class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/50 rounded-xl py-3.5 pl-12 pr-10 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.2)] cursor-pointer">
+                            <option disabled="" selected="" value="">Mahalle Seçiniz</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                    </div>
+                </div>
+                <div class="relative group/input">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within/input:text-primary transition-colors">lock</span>
+                    <input required name="sifre" class="w-full bg-surface-container-lowest border border-outline-variant/50 rounded-xl py-3.5 pl-12 pr-12 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all shadow-[inset_0_2px_10px_rgba(0,0,0,0.2)]" placeholder="Şifre Oluşturun" type="password" />
+                    <button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" type="button" onclick="togglePassword('sifre', this)">
+                        <span class="material-symbols-outlined">visibility</span>
+                    </button>
+                </div>
+                <div class="pt-6">
+                    <button id="registerBtn" class="w-full bg-gradient-to-r from-primary-container to-secondary rounded-xl py-4 flex items-center justify-center gap-2 font-label-caps text-label-caps text-on-primary-fixed uppercase tracking-widest shadow-[0_0_20px_rgba(0,180,216,0.3)] hover:shadow-[0_0_30px_rgba(0,180,216,0.5)] hover:scale-[1.02] transition-all duration-300" type="submit">
+                        Kaydı Tamamla
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </button>
+                </div>
+                <p class="text-center mt-6 text-[12px] font-body-md text-on-surface-variant/70">
+                    Kayıt olarak <a class="text-primary hover:underline" href="#">Kullanıcı Sözleşmesini</a> ve <a class="text-primary hover:underline" href="#">Gizlilik Politikasını</a> kabul etmiş olursunuz.
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function togglePassword(name, btn) {
+            const input = document.querySelector(`input[name="${name}"]`);
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        const locationData = {
+            "Isparta Merkez": ["Akkent", "Anadolu", "Aşağı", "Ayazmana", "Bağlar", "Bahçelievler", "Batıkent", "Binbirevler", "Çelebiler", "Çünür", "Davraz", "Dere", "Doğancı", "Emre", "Fatih", "Gazi Kemal", "Gülcü", "Gülevler", "Gülistan", "Halife Sultan", "Halıkent", "Hisar", "Hızırbey", "İskender", "İstiklal", "Karaağaç", "Keçeci", "Kemal", "Kepeci", "Kurtuluş", "Kutlubey", "Mehmet Tönge", "Modern Evler", "Muzaffer Türkeş", "Okul", "Pirimehmet", "Sanayi", "Sermet", "Sidre", "Sülübey", "Turan", "Vatan", "Yayla", "Yedişehitler", "Yenicami", "Yenice", "Yukarı", "Zafer"],
+            "Aksu": ["Akçaşar", "Bahçeli", "Çay", "Hürriyet", "İmamlar", "İstiklal", "Kurtuluş", "Mantaklar", "Orta", "Pazarcık", "Tepe", "Yukarı"],
+            "Atabey": ["Altunba", "Çeşme", "Gezirler", "Müftü", "Onaç", "Pazar", "Sinan", "Sökmen", "Yeni"],
+            "Eğirdir": ["Ağa", "Altınkum", "Bağbuyan", "Bağlar", "Cami", "Demirkapı", "Dere", "Göktaş", "Hacışeyh", "Hamam", "Hürriyet", "İmaret", "İstasyon", "İstiklal", "Kale", "Katip", "Kızılçubuk", "Konya Bucağı", "Kubbeli", "Menderes", "Pınar Pazarı", "Poyraz", "Sanayi", "Sekibağ", "Seydim", "Yazla", "Yeni", "Yeşilada"],
+            "Gelendost": ["Afşar", "Bahçelievler", "Hüseyin Avni Paşa", "Kırevler", "Muharrem", "Orta", "Selçuk", "Yeni"],
+            "Gönen": ["Alaca Mescit", "Baradız", "Cami", "Göletevleri", "Kasap", "Musalla", "Orta", "Pazar", "Tekke", "Yenice"],
+            "Keçiborlu": ["Aşağı", "Cumhuriyet", "Hacı Köyü", "Hasanbey", "Kaya", "Kuşçular", "Kükürt", "Orta", "Tepecik", "Toki", "Tuzla", "Yeni", "Yenice", "Yukarı"],
+            "Senirkent": ["16 Haziran", "Cumhuriyet", "Hamidiye", "İstiklal", "Kıbrıs", "Süleyman Demirel", "Şeyhler", "Taşmescit", "Turgutlar"],
+            "Sütçüler": ["Başkoz", "Belen", "Birlik", "Cami", "Erenler", "Yeşildere", "Yukarı"],
+            "Şarkikaraağaç": ["Alcıklar", "Aşağı Kale", "Asikale (Asılkale)", "Cami Kebir", "Fatih", "Orta", "Ulvikale"],
+            "Uluborlu": ["Güreşyeri", "Hamideli", "Kabaağaç", "Kösehasan", "Namazgah", "Pazar", "Selçuklu", "Serenler", "Taşköprü", "Topraklık", "Zincirli"],
+            "Yalvaç": ["Abacılar", "Akköprü", "Bağlar", "Bahçelievler", "Cumhuriyet", "Çarşı", "Debbağlar", "Eski", "Eskigeçit", "Fatih", "Görgü Bayram", "Görgü Camii", "Görgüorta", "Kaşaşağı", "Kaşcami", "Kaşhacıbey", "Kaşyukarı", "Kızılca", "Kuşku", "Leblebiciler", "Mescit", "Müderris", "Nalbant", "Pazar Aşağı", "Pazar Yukarı", "Salur", "Sanayi", "Saray", "Sofular", "Yanarık", "Yeni", "Zafer"],
+            "Yenişarbademli": ["Gündoğdu", "Pınarbaşı", "Yenicami", "Yenice"]
+        };
+
+        function selectRole(role, btn) {
+            document.getElementById('selected-role').value = role;
+            document.querySelectorAll('.role-btn').forEach(b => {
+                b.classList.remove('role-active');
+                b.classList.add('role-inactive');
+            });
+            btn.classList.remove('role-inactive');
+            btn.classList.add('role-active');
+        }
+
+        const ilceSelect = document.getElementById('ilce-select');
+        const mahalleSelect = document.getElementById('mahalle-select');
+
+        for (const ilce in locationData) {
+            const option = document.createElement('option');
+            option.value = ilce;
+            option.textContent = ilce;
+            ilceSelect.appendChild(option);
+        }
+
+        ilceSelect.addEventListener('change', function () {
+            const selectedIlce = this.value;
+            const mahalleler = locationData[selectedIlce];
+            mahalleSelect.innerHTML = '<option disabled="" selected="" value="">Mahalle Seçiniz</option>';
+            if (mahalleler) {
+                mahalleler.forEach(mahalle => {
+                    const option = document.createElement('option');
+                    option.value = mahalle;
+                    option.textContent = mahalle;
+                    mahalleSelect.appendChild(option);
+                });
+            }
+        });
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+            authDomain: "aquanta-88a8b.firebaseapp.com",
+            projectId: "aquanta-88a8b",
+            storageBucket: "aquanta-88a8b.firebasestorage.app",
+            messagingSenderId: "141012428357",
+            appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+            measurementId: "G-3D17C9QRL7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const registerForm = document.getElementById('registerForm');
+        const registerBtn = document.getElementById('registerBtn');
+
+        registerForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = '<span class="animate-spin material-symbols-outlined">refresh</span> Kayıt Yapılıyor...';
+
+            const email = registerForm.email.value;
+            const password = registerForm.sifre.value;
+            const adSoyad = registerForm.adSoyad.value;
+            const ilce = registerForm.ilce.value;
+            const mahalle = registerForm.mahalle.value;
+            const rol = document.getElementById('selected-role').value;
+
+            try {
+                // 1. Firebase Auth ile kullanıcı oluştur
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // 2. Firestore işlemleri (Profil ve Log)
+                try {
+                    // Kullanıcı profili
+                    await setDoc(doc(db, "users", user.uid), {
+                        uid: user.uid,
+                        adSoyad: adSoyad,
+                        email: email,
+                        ilce: ilce,
+                        mahalle: mahalle,
+                        rol: rol,
+                        createdAt: serverTimestamp()
+                    });
+
+                    // Log kaydı
+                    await addDoc(collection(db, "logs"), {
+                        type: "register",
+                        email: email,
+                        uid: user.uid,
+                        timestamp: serverTimestamp(),
+                        status: "success"
+                    });
+                } catch (dbError) {
+                    console.error("Firestore Veri Kaydı Hatası:", dbError);
+                    // Kullanıcı oluşturuldu ama profil yazılamadıysa kullanıcıyı bilgilendir
+                    if (dbError.message.includes("permissions")) {
+                        alert("UYARI: Hesabınız oluşturuldu ancak veritabanı izinleri nedeniyle profil bilgileriniz kaydedilemedi. Lütfen Firebase Rules ayarlarınızı kontrol edin.");
+                    }
+                }
+
+                alert("Kayıt başarıyla tamamlandı! Şimdi giriş yapabilirsiniz.");
+                window.location.href = "/Auth/GirisYap";
+            } catch (error) {
+                console.error("Kayıt Hatası:", error);
+                
+                let errorMsg = "Kayıt sırasında bir hata oluştu.";
+                if (error.code === 'auth/email-already-in-use') errorMsg = "Bu e-posta adresi zaten kullanımda.";
+                else if (error.code === 'auth/weak-password') errorMsg = "Şifre çok zayıf (en az 6 karakter olmalı).";
+                else if (error.code === 'auth/invalid-email') errorMsg = "Geçersiz e-posta adresi.";
+                else if (error.message.includes("permissions")) errorMsg = "Erişim yetkisi hatası (Firestore Permissions).";
+
+                alert(errorMsg + "\nDetay: " + error.message);
+                
+                registerBtn.disabled = false;
+                registerBtn.innerHTML = 'Kaydı Tamamla <span class="material-symbols-outlined text-[18px]">arrow_forward</span>';
+            }
+        });
+    </script>
+</body>
+</html>

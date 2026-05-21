@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Geleceğin Su İzini Bugünden Takip Edin";
+}
+
+<main class="relative pt-32 pb-24 z-10">
+    <section class="relative max-w-7xl mx-auto px-8 py-24 flex flex-col items-center justify-center text-center min-h-[716px]">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-container/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="max-w-4xl space-y-stack-md z-10 relative">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-caps text-label-caps mb-4 backdrop-blur-md">
+                <span class="material-symbols-outlined text-[16px]">sensors</span>
+                <span>YENİ NESİL SU TAKİBİ</span>
+            </div>
+            <h1 class="font-h1 text-[64px] md:text-[80px] leading-[1.1] tracking-tight bg-gradient-to-br from-white via-secondary-fixed to-primary-container text-transparent bg-clip-text drop-shadow-lg mb-6">
+                Göller Yöresi'ni<br />Damla Damla Kurtar
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto drop-shadow-md">
+                Bölgesel su tüketimini yapay zeka ve IoT ile anlık takip edin. Kuraklığa karşı bireysel ve kurumsal etkinizi ölçün, geleceğin su izini bugünden yönetin.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 pt-8">
+                <button class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] text-on-primary font-label-caps text-label-caps glow-cyan hover:glow-cyan-intense hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-2">
+                    <span>Hemen Başla</span>
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </button>
+                <button class="w-full sm:w-auto px-8 py-4 rounded-full border border-outline-variant text-on-surface hover:border-primary-container/50 hover:bg-surface-container/50 font-label-caps text-label-caps transition-all duration-300 backdrop-blur-sm">
+                    Sistemi Keşfet
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="roller" class="relative max-w-7xl mx-auto px-8 py-stack-lg z-10">
+        <div class="text-center mb-16 relative">
+            <h2 class="font-h2 text-h2 text-on-background mb-4 drop-shadow-md">Sisteme Nasıl Katkı Sağlarsın?</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant drop-shadow-md">Kendi rolünüzü seçerek su tasarrufu ekosistemine dahil olun.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="group relative bg-surface-container-low/60 backdrop-blur-[20px] border border-white/10 rounded-2xl p-8 hover:border-primary-container/40 transition-all duration-500 overflow-hidden shadow-xl">
+                <div class="absolute inset-0 bg-gradient-to-br from-primary-container/0 to-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-16 h-16 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-primary-container/50 group-hover:shadow-[0_0_20px_rgba(0,180,216,0.2)] transition-all duration-500 z-10 relative">
+                    <span class="material-symbols-outlined text-primary-container text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                </div>
+                <h3 class="font-h3 text-h3 text-on-surface mb-3 relative z-10">Vatandaş</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant relative z-10">
+                    Evsel su tüketiminizi akıllı sayaçlarla anlık izleyin. Hedefler belirleyin, mahallenizdeki tasarruf sıralamasında yerinizi alın ve su ayak izinizi küçültün.
+                </p>
+            </div>
+            <div class="group relative bg-surface-container-low/60 backdrop-blur-[20px] border border-white/10 rounded-2xl p-8 hover:border-[#58d6f1]/40 transition-all duration-500 overflow-hidden shadow-xl">
+                <div class="absolute inset-0 bg-gradient-to-br from-secondary/0 to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-16 h-16 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-secondary/50 group-hover:shadow-[0_0_20px_rgba(88,214,241,0.2)] transition-all duration-500 z-10 relative">
+                    <span class="material-symbols-outlined text-secondary text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">eco</span>
+                </div>
+                <h3 class="font-h3 text-h3 text-on-surface mb-3 relative z-10">Çiftçi</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant relative z-10">
+                    Tarımsal sulama verilerinizi sensörlerle optimize edin. Ürün bazlı su ihtiyacını yapay zeka ile hesaplayıp israfı önleyin, verimi artırın.
+                </p>
+            </div>
+            <div class="group relative bg-surface-container-low/60 backdrop-blur-[20px] border border-white/10 rounded-2xl p-8 hover:border-tertiary-fixed/40 transition-all duration-500 overflow-hidden shadow-xl">
+                <div class="absolute inset-0 bg-gradient-to-br from-tertiary-fixed/0 to-tertiary-fixed/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="w-16 h-16 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-tertiary-fixed/50 group-hover:shadow-[0_0_20px_rgba(217,226,254,0.2)] transition-all duration-500 z-10 relative">
+                    <span class="material-symbols-outlined text-tertiary-fixed text-3xl" data-weight="fill" style="font-variation-settings: 'FILL' 1;">domain</span>
+                </div>
+                <h3 class="font-h3 text-h3 text-on-surface mb-3 relative z-10">İşletme</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant relative z-10">
+                    Endüstriyel su döngünüzü raporlayın. Atık su geri kazanım oranlarınızı artırarak sürdürülebilirlik sertifikalarına uyumluluğunuzu kanıtlayın.
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+        authDomain: "aquanta-88a8b.firebaseapp.com",
+        projectId: "aquanta-88a8b",
+        storageBucket: "aquanta-88a8b.firebasestorage.app",
+        messagingSenderId: "141012428357",
+        appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+        measurementId: "G-3D17C9QRL7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // Güvenlik gereği ana sayfaya gelindiğinde oturumu kapat
+    signOut(auth).then(() => {
+        console.log("Güvenlik: Oturum kapatıldı.");
+    }).catch((error) => {
+        console.error("Çıkış hatası:", error);
+    });
+</script>

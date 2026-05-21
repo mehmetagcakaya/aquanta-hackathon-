@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Hakkımızda";
+}
+
+<style>
+    .glow-radial {
+        background: radial-gradient(circle at center, rgba(0, 180, 216, 0.2) 0%, rgba(4, 13, 33, 0) 70%);
+    }
+
+    .text-gradient {
+        background: linear-gradient(to right, #00B4D8, #48CAE4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+        .glass-card:hover {
+            border-color: rgba(0, 180, 216, 0.5);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.2);
+        }
+
+    @@keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+        animation: float 6s ease-in-out 3s infinite;
+    }
+</style>
+
+<div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">
+    <div class="w-[800px] h-[800px] glow-radial opacity-70"></div>
+</div>
+
+<main class="flex-grow z-10 pt-[120px] pb-24 px-container-padding flex flex-col items-center justify-center">
+    <div class="text-center mb-stack-lg flex flex-col items-center gap-4">
+        <h1 class="font-h1 text-white">Hakkımızda</h1>
+        <div class="text-6xl md:text-8xl font-black tracking-tighter text-gradient leading-none mb-2">
+            AQUANTA
+        </div>
+        <p class="font-body-lg text-[#A9B4C2] max-w-2xl">
+            Göller Yöresi için suyu kodlayanlar.
+        </p>
+    </div>
+    <div class="w-full max-w-4xl mx-auto mb-stack-lg text-center px-4">
+        <h2 class="text-[#FFFFFF] font-h2 mb-4">Amacımız</h2>
+        <p class="text-[#A9B4C2] font-body-lg leading-relaxed">
+            AQUANTA olarak, Göller Yöresi'nin eşsiz su kaynaklarını korumak ve gelecek nesillere aktarmak için teknolojinin gücünü kullanıyoruz. Akıllı sensörler, veri analitiği ve yenilikçi çözümlerle suyun her damlasını takip ediyor, verimliliği artırıyor ve sürdürülebilir bir ekosistem yaratmayı hedefliyoruz.
+        </p>
+    </div>
+    <div class="w-full max-w-5xl mx-auto mb-stack-lg">
+        <h2 class="text-white font-h2 mb-8 text-center">Hedeflerimiz</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <div class="glass-card rounded-2xl p-8 flex flex-col items-center text-center animate-float hover:scale-[1.02] cursor-pointer">
+                <div class="w-16 h-16 rounded-full bg-cyan-950/40 border border-cyan-500/30 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,180,216,0.2)]">
+                    <span class="material-symbols-outlined text-3xl text-[#00B4D8]" data-icon="hub">hub</span>
+                </div>
+                <h3 class="font-h3 text-white mb-4">Bütüncül Bir Ekosistem Kurmak</h3>
+                <p class="text-[#A9B4C2] font-body-md">
+                    Tüm paydaşları kapsayan, su yönetimini uçtan uca dijitalleştiren ve optimize eden entegre bir teknolojik altyapı oluşturmak.
+                </p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 flex flex-col items-center text-center animate-float-delayed hover:scale-[1.02] cursor-pointer" style="animation-delay: 1s;">
+                <div class="w-16 h-16 rounded-full bg-cyan-950/40 border border-cyan-500/30 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,180,216,0.2)]">
+                    <span class="material-symbols-outlined text-3xl text-[#00B4D8]" data-icon="monitoring">monitoring</span>
+                </div>
+                <h3 class="font-h3 text-white mb-4">Veri Odaklı Optimizasyon</h3>
+                <p class="text-[#A9B4C2] font-body-md">
+                    Gerçek zamanlı veriler ve yapay zeka algoritmaları ile su tüketimini en aza indiren, verimliliği en üst düzeye çıkaran çözümler geliştirmek.
+                </p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 flex flex-col items-center text-center animate-float hover:scale-[1.02] cursor-pointer" style="animation-delay: 2s;">
+                <div class="w-16 h-16 rounded-full bg-cyan-950/40 border border-cyan-500/30 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,180,216,0.2)]">
+                    <span class="material-symbols-outlined text-3xl text-[#00B4D8]" data-icon="public">public</span>
+                </div>
+                <h3 class="font-h3 text-white mb-4">Geleceğe Kalıcı Bir İz Bırakmak</h3>
+                <p class="text-[#A9B4C2] font-body-md">
+                    Çevreye duyarlı teknolojiler üreterek, su krizine karşı kalıcı çözümler sunmak ve yaşanabilir bir dünya için katkı sağlamak.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="w-full max-w-5xl mx-auto mt-stack-md">
+        <h2 class="text-white font-h2 mb-8 text-center">Ekibimiz</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            <div class="glass-card rounded-2xl p-8 flex flex-col items-center text-center animate-float hover:scale-[1.02] cursor-pointer">
+                <div class="w-24 h-24 rounded-full bg-cyan-950/40 border border-cyan-500/30 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,180,216,0.2)]">
+                    <span class="material-symbols-outlined text-5xl text-[#00B4D8]" data-icon="person">person</span>
+                </div>
+                <h3 class="font-h3 text-white mb-2">Mehmet Ağcakaya</h3>
+                <span class="font-label-caps text-[#48CAE4]">DEVELOPER</span>
+            </div>
+            <div class="glass-card rounded-2xl p-8 flex flex-col items-center text-center animate-float-delayed hover:scale-[1.02] cursor-pointer">
+                <div class="w-24 h-24 rounded-full bg-cyan-950/40 border border-cyan-500/30 flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(0,180,216,0.2)]">
+                    <span class="material-symbols-outlined text-5xl text-[#00B4D8]" data-icon="person">person</span>
+                </div>
+                <h3 class="font-h3 text-white mb-2">Ahmet Sühan Ergüner</h3>
+                <span class="font-label-caps text-[#48CAE4]">DEVELOPER</span>
+            </div>
+        </div>
+    </div>
+</main>

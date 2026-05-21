@@ -1,0 +1,330 @@
+@{
+    Layout = "_ProfilLayout";
+}
+
+<main class="flex-grow w-full pt-32 px-4 md:px-8 pb-12 overflow-y-auto">
+    <div class="max-w-6xl mx-auto space-y-8">
+        <section class="glass-panel rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-primary-container/10 rounded-full blur-[80px] pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row items-center gap-8 z-10">
+                <div class="relative">
+                    <img id="user-avatar-main" alt="User Avatar" class="w-[120px] h-[120px] rounded-full border-2 neon-border object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd8e-Pb1mR4TI5VHCHeZ0nsG5MiiQ4HNdppu7WFdGXX_ntgpp1g4sVhiniTl2SXoGuP1yqai-tjeIXxyoRmJOzDvMaZqki_PHNXX8bM9aMrQvX_vorUtJ7DZu_WNnW4egm7bqqJXSBHJp5UlyCPaxY7WJU_szVB2mG1cOUFW22M1oCr5ogSQGyWM_wVNCWjzNsK0qXVIqhgf3qsF8G85aYuJfd1K5UcGKB5o_X4UxPnPneuXvK4P78-hLi9OdzdtlNDeOvw23EM78" />
+                </div>
+                <div class="text-center md:text-left space-y-2">
+                    <h1 id="user-name-main" class="font-h1 text-h1 text-on-surface">Yükleniyor...</h1>
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                        <span id="user-badge-role" class="px-3 py-1 rounded-full bg-primary-container/10 text-primary-container border border-primary-container/30 font-label-caps text-label-caps flex items-center gap-1">
+                            -
+                        </span>
+                        <span id="user-location-main" class="text-on-surface-variant font-body-md text-body-md flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            -
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col items-center md:items-end z-10 bg-surface-container/30 p-6 rounded-lg border border-white/5 backdrop-blur-md">
+                <span class="font-label-caps text-label-caps text-on-surface-variant mb-2">Toplam Kurtarılan Su</span>
+                <span id="total-water-saved" class="font-h1 text-h1 neon-text">15.400 Litre</span>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-panel rounded-xl p-6 flex flex-col items-center justify-center gap-4 text-center group transition-all">
+                    <div class="w-16 h-16 rounded-full bg-secondary-container/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-symbols-outlined text-4xl text-secondary-container">emoji_events</span>
+                    </div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-surface-variant">Sıralama</p>
+                        <p id="user-rank" class="font-h2 text-h2 text-secondary-fixed">Rank #12</p>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-xl p-6 flex flex-col items-center justify-center gap-4 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 orb-progress opacity-50"></div>
+                    <div class="relative z-10 w-24 h-24 rounded-full border-4 border-surface-container-highest flex items-center justify-center">
+                        <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+                            <path id="goal-progress-path" class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="85, 100" stroke-linecap="round" stroke-width="3"></path>
+                        </svg>
+                        <span id="goal-percent" class="font-h3 text-h3 text-on-surface">85%</span>
+                    </div>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant relative z-10">Aylık Hedef</p>
+                </div>
+                <div class="glass-panel rounded-xl p-6 flex flex-col items-center justify-center gap-4 text-center group transition-all">
+                    <div class="w-16 h-16 rounded-full bg-error/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-symbols-outlined text-4xl text-error">local_fire_department</span>
+                    </div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-on-surface-variant">Seri</p>
+                        <p id="user-streak" class="font-h2 text-h2 text-error">15 Gün</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="rozetler" class="glass-panel rounded-xl p-8 scroll-mt-32">
+                <h3 class="font-h3 text-h3 text-on-surface mb-6">Kazanılan Rozetler</h3>
+                <div class="flex flex-wrap gap-6 justify-center md:justify-start">
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="w-16 h-16 rounded-full bg-primary-container/20 border border-primary-container shadow-[0_0_15px_rgba(0,180,216,0.5)] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-primary-fixed">water_drop</span>
+                        </div>
+                        <span class="font-label-caps text-label-caps text-on-surface-variant">Su Elçisi</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="w-16 h-16 rounded-full bg-secondary-container/20 border border-secondary-container shadow-[0_0_15px_rgba(0,167,192,0.5)] flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-secondary-fixed">eco</span>
+                        </div>
+                        <span class="font-label-caps text-label-caps text-on-surface-variant">Doğa Dostu</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="w-16 h-16 rounded-full bg-tertiary-container/20 border border-tertiary flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-tertiary-fixed">public</span>
+                        </div>
+                        <span class="font-label-caps text-label-caps text-on-surface-variant">Küresel Etki</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 opacity-40 grayscale">
+                        <div class="w-16 h-16 rounded-full bg-surface-container border border-surface-variant flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-on-surface-variant">workspace_premium</span>
+                        </div>
+                        <span class="font-label-caps text-label-caps text-on-surface-variant">Usta Çiftçi</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 opacity-40 grayscale">
+                        <div class="w-16 h-16 rounded-full bg-surface-container border border-surface-variant flex items-center justify-center">
+                            <span class="material-symbols-outlined text-3xl text-on-surface-variant">star</span>
+                        </div>
+                        <span class="font-label-caps text-label-caps text-on-surface-variant">Öncü</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-panel rounded-xl p-8">
+            <h2 class="font-h2 text-h2 text-on-surface mb-8 border-b border-white/10 pb-4">Profil ve Bölge Ayarları</h2>
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">İsim Soyisim</label>
+                            <input id="input-name" class="input-dark rounded-lg px-4 py-3 text-on-surface font-body-md w-full transition-all" type="text" value="" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+                                E-posta <span class="material-symbols-outlined text-[14px]">lock</span>
+                            </label>
+                            <input id="input-email" class="bg-surface-container-lowest border border-white/5 rounded-lg px-4 py-3 text-on-surface-variant font-body-md w-full cursor-not-allowed opacity-70" disabled="" type="email" value="" />
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">İl / İlçe</label>
+                            <div class="relative">
+                                <select id="input-district" class="input-dark rounded-lg px-4 py-3 text-on-surface font-body-md w-full appearance-none transition-all">
+                                    <!-- Options will be populated or selected -->
+                                </select>
+                                <span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant">Mahalle / Köy</label>
+                            <div class="relative">
+                                <select id="input-neighborhood" class="input-dark rounded-lg px-4 py-3 text-on-surface font-body-md w-full appearance-none transition-all">
+                                    <!-- Options will be populated or selected -->
+                                </select>
+                                <span class="material-symbols-outlined absolute right-4 top-1/2 transform -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end pt-6">
+                    <button onclick="saveChanges()" class="btn-gradient text-on-primary-container font-h3 text-[16px] px-8 py-3 rounded-lg transition-all flex items-center gap-2" type="button">
+                        <span class="material-symbols-outlined">save</span>
+                        Değişiklikleri Kaydet
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+
+@section Scripts {
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, updateDoc, setDoc, addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+            authDomain: "aquanta-88a8b.firebaseapp.com",
+            projectId: "aquanta-88a8b",
+            storageBucket: "aquanta-88a8b.firebasestorage.app",
+            messagingSenderId: "141012428357",
+            appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+            measurementId: "G-3D17C9QRL7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                try {
+                    const docRef = doc(db, "users", user.uid);
+                    const docSnap = await getDoc(docRef);
+
+                    if (docSnap.exists()) {
+                        const userData = docSnap.data();
+                        
+                        // Update UI
+                        const globalHeaderName = document.getElementById('user-name-header-global');
+                        if (globalHeaderName) globalHeaderName.textContent = userData.adSoyad;
+
+                        document.getElementById('user-name-main').textContent = userData.adSoyad;
+                        document.getElementById('user-badge-role').innerHTML = (userData.rol === "Çiftçi" ? '👨‍🌾' : (userData.rol === "İşletme" ? '🏢' : '🏠')) + ' ' + userData.rol;
+                        document.getElementById('user-location-main').innerHTML = `
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            ${userData.ilce} / ${userData.mahalle}
+                        `;
+
+                        document.getElementById('input-name').value = userData.adSoyad;
+                        document.getElementById('input-email').value = user.email;
+
+                        initLocationSelectors(userData.ilce, userData.mahalle);
+
+                    } else {
+                        console.log("No such user document!");
+                        window.location.href = "/Auth/GirisYap";
+                    }
+                } catch (error) {
+                    console.error("Error fetching user data:", error);
+                }
+            } else {
+                window.location.href = "/Auth/GirisYap";
+            }
+        });
+
+        const locationData = {
+            "Isparta Merkez": ["Akkent", "Anadolu", "Aşağı", "Ayazmana", "Bağlar", "Bahçelievler", "Batıkent", "Binbirevler", "Çelebiler", "Çünür", "Davraz", "Dere", "Doğancı", "Emre", "Fatih", "Gazi Kemal", "Gülcü", "Gülevler", "Gülistan", "Halife Sultan", "Halıkent", "Hisar", "Hızırbey", "İskender", "İstiklal", "Karaağaç", "Keçeci", "Kemal", "Kepeci", "Kurtuluş", "Kutlubey", "Mehmet Tönge", "Modern Evler", "Muzaffer Türkeş", "Okul", "Pirimehmet", "Sanayi", "Sermet", "Sidre", "Sülübey", "Turan", "Vatan", "Yayla", "Yedişehitler", "Yenicami", "Yenice", "Yukarı", "Zafer"],
+            "Aksu": ["Akçaşar", "Bahçeli", "Çay", "Hürriyet", "İmamlar", "İstiklal", "Kurtuluş", "Mantaklar", "Orta", "Pazarcık", "Tepe", "Yukarı"],
+            "Atabey": ["Altunba", "Çeşme", "Gezirler", "Müftü", "Onaç", "Pazar", "Sinan", "Sökmen", "Yeni"],
+            "Eğirdir": ["Ağa", "Altınkum", "Bağbuyan", "Bağlar", "Cami", "Demirkapı", "Dere", "Göktaş", "Hacışeyh", "Hamam", "Hürriyet", "İmaret", "İstasyon", "İstiklal", "Kale", "Katip", "Kızılçubuk", "Konya Bucağı", "Kubbeli", "Menderes", "Pınar Pazarı", "Poyraz", "Sanayi", "Sekibağ", "Seydim", "Yazla", "Yeni", "Yeşilada"],
+            "Gelendost": ["Afşar", "Bahçelievler", "Hüseyin Avni Paşa", "Kırevler", "Muharrem", "Orta", "Selçuk", "Yeni"],
+            "Gönen": ["Alaca Mescit", "Baradız", "Cami", "Göletevleri", "Kasap", "Musalla", "Orta", "Pazar", "Tekke", "Yenice"],
+            "Keçiborlu": ["Aşağı", "Cumhuriyet", "Hacı Köyü", "Hasanbey", "Kaya", "Kuşçular", "Kükürt", "Orta", "Tepecik", "Toki", "Tuzla", "Yeni", "Yenice", "Yukarı"],
+            "Senirkent": ["16 Haziran", "Cumhuriyet", "Hamidiye", "İstiklal", "Kıbrıs", "Süleyman Demirel", "Şeyhler", "Taşmescit", "Turgutlar"],
+            "Sütçüler": ["Başkoz", "Belen", "Birlik", "Cami", "Erenler", "Yeşildere", "Yukarı"],
+            "Şarkikaraağaç": ["Alcıklar", "Aşağı Kale", "Asikale (Asılkale)", "Cami Kebir", "Fatih", "Orta", "Ulvikale"],
+            "Uluborlu": ["Güreşyeri", "Hamideli", "Kabaağaç", "Kösehasan", "Namazgah", "Pazar", "Selçuklu", "Serenler", "Taşköprü", "Topraklık", "Zincirli"],
+            "Yalvaç": ["Abacılar", "Akköprü", "Bağlar", "Bahçelievler", "Cumhuriyet", "Çarşı", "Debbağlar", "Eski", "Eskigeçit", "Fatih", "Görgü Bayram", "Görgü Camii", "Görgüorta", "Kaşaşağı", "Kaşcami", "Kaşhacıbey", "Kaşyukarı", "Kızılca", "Kuşku", "Leblebiciler", "Mescit", "Müderris", "Nalbant", "Pazar Aşağı", "Pazar Yukarı", "Salur", "Sanayi", "Saray", "Sofular", "Yanarık", "Yeni", "Zafer"],
+            "Yenişarbademli": ["Gündoğdu", "Pınarbaşı", "Yenicami", "Yenice"]
+        };
+
+        function initLocationSelectors(currentIlce, currentMahalle) {
+            const ilceSelect = document.getElementById('input-district');
+            const mahalleSelect = document.getElementById('input-neighborhood');
+            
+            ilceSelect.innerHTML = '';
+            for (const ilce in locationData) {
+                const option = document.createElement('option');
+                option.value = ilce;
+                option.textContent = ilce;
+                if (ilce === currentIlce) option.selected = true;
+                ilceSelect.appendChild(option);
+            }
+
+            const updateMahalleOptions = (ilce) => {
+                mahalleSelect.innerHTML = '';
+                if (locationData[ilce]) {
+                    locationData[ilce].forEach(n => {
+                        const option = document.createElement('option');
+                        option.value = n;
+                        option.textContent = n;
+                        if (n === currentMahalle) option.selected = true;
+                        mahalleSelect.appendChild(option);
+                    });
+                }
+            };
+
+            updateMahalleOptions(currentIlce || Object.keys(locationData)[0]);
+
+            ilceSelect.addEventListener('change', (e) => {
+                updateMahalleOptions(e.target.value);
+            });
+        }
+
+        // Değişiklikleri Kaydet
+        window.saveChanges = async function() {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const name = document.getElementById('input-name').value;
+            const email = document.getElementById('input-email').value;
+            const ilce = document.getElementById('input-district').value;
+            const mahalle = document.getElementById('input-neighborhood').value;
+
+            const btn = document.querySelector('button[onclick="saveChanges()"]');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Kaydediliyor...';
+
+            try {
+                // 1. Firestore Güncelleme
+                const userRef = doc(db, "users", user.uid);
+                const oldDataSnap = await getDoc(userRef);
+                const oldData = oldDataSnap.exists() ? oldDataSnap.data() : {};
+
+                const updateData = {
+                    adSoyad: name,
+                    ilce: ilce,
+                    mahalle: mahalle,
+                    updatedAt: serverTimestamp()
+                };
+
+                // setDoc ile merge kullanmak daha güvenlidir
+                await setDoc(userRef, updateData, { merge: true });
+
+                // 2. Log Kaydı (Mevcut 'logs' koleksiyonunu kullanıyoruz, yetki sorunu yaşamamak için)
+                try {
+                    await addDoc(collection(db, "logs"), {
+                        type: "profile_update",
+                        uid: user.uid,
+                        oldData: oldData,
+                        newData: updateData,
+                        timestamp: serverTimestamp()
+                    });
+                } catch (logError) {
+                    console.warn("Log kaydı yapılamadı (Yetki kısıtı olabilir):", logError);
+                    // Log hatası kullanıcıyı engellememeli
+                }
+
+                // 4. UI Güncelleme
+                document.getElementById('user-name-main').textContent = name;
+                
+                document.getElementById('user-location-main').innerHTML = `
+                    <span class="material-symbols-outlined text-[16px]">location_on</span>
+                    ${ilce} / ${mahalle}
+                `;
+                
+                // Dashboard varsa (Header'da isim olabilir)
+                const headerNameGlobal = document.getElementById('user-name-header-global');
+                if (headerNameGlobal) headerNameGlobal.textContent = name;
+                
+                const headerName = document.getElementById('user-name-header');
+                if (headerName) headerName.textContent = name;
+                
+                const welcomeName = document.getElementById('welcome-name');
+                if (welcomeName) welcomeName.textContent = name;
+
+                alert("Profil bilgileriniz başarıyla güncellendi!");
+
+            } catch (error) {
+                console.error("Save Error:", error);
+                alert("Güncelleme sırasında bir hata oluştu: " + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        };
+    </script>
+}

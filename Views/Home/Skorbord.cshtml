@@ -1,0 +1,382 @@
+@{
+    ViewData["Title"] = "Skorbord";
+}
+
+@await Html.PartialAsync("_PostLoginHeader")
+
+<main class="flex-grow pt-32 pb-40 px-container-padding max-w-7xl mx-auto w-full flex flex-col gap-stack-lg">
+    <section class="flex flex-col gap-stack-md">
+        <h1 class="font-h1 text-h1 text-on-background">Skorbord</h1>
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-gutter">
+            <div class="flex bg-surface-container-highest p-1 rounded-lg border border-outline-variant/30 backdrop-blur-md overflow-x-auto max-w-full" id="category-filters">
+                <button onclick="setCategory('Vatandaş', this)" class="category-btn px-6 py-2 rounded-md bg-primary-container text-on-primary-container font-body-md font-medium shadow-sm whitespace-nowrap transition-all">Sadece Ev</button>
+                <button onclick="setCategory('Çiftçi', this)" class="category-btn px-6 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-colors font-body-md whitespace-nowrap transition-all">Sadece Çiftçi</button>
+                <button onclick="setCategory('İşletme', this)" class="category-btn px-6 py-2 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50 transition-colors font-body-md whitespace-nowrap transition-all">Sadece İşletme</button>
+            </div>
+            <div class="flex gap-stack-sm w-full lg:w-auto">
+                <select id="district-select" onchange="updateNeighborhoods()" class="bg-surface-container border-outline-variant/50 text-on-surface rounded-lg focus:ring-primary focus:border-primary w-full lg:w-48 font-body-md">
+                    <option value="">Tüm Isparta</option>
+                </select>
+                <select id="neighborhood-select" onchange="filterLeaderboard()" class="bg-surface-container border-outline-variant/50 text-on-surface rounded-lg focus:ring-primary focus:border-primary w-full lg:w-48 font-body-md">
+                    <option value="">Tüm Mahalleler</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Podium Section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-end mt-stack-md" id="podium-container">
+        <!-- Will be populated by JS -->
+    </section>
+
+    <!-- List Section -->
+    <section class="flex flex-col gap-stack-sm">
+        <div class="grid grid-cols-12 gap-4 px-6 py-2 text-on-surface-variant font-label-caps text-label-caps border-b border-outline-variant/30 mb-2">
+            <div class="col-span-1 text-center">Sıra</div>
+            <div class="col-span-5">Profil</div>
+            <div class="col-span-6 text-right">Tasarruf</div>
+        </div>
+        <div id="leaderboard-list" class="flex flex-col gap-stack-sm">
+            <!-- Will be populated by JS -->
+        </div>
+    </section>
+</main>
+
+<style>
+    footer { display: none !important; }
+</style>
+
+<script type="module">
+    const locationData = {
+        "Isparta Merkez": ["Akkent", "Anadolu", "Aşağı", "Ayazmana", "Bağlar", "Bahçelievler", "Batıkent", "Binbirevler", "Çelebiler", "Çünür", "Davraz", "Dere", "Doğancı", "Emre", "Fatih", "Gazi Kemal", "Gülcü", "Gülevler", "Gülistan", "Halife Sultan", "Halıkent", "Hisar", "Hızırbey", "İskender", "İstiklal", "Karaağaç", "Keçeci", "Kemal", "Kepeci", "Kurtuluş", "Kutlubey", "Mehmet Tönge", "Modern Evler", "Muzaffer Türkeş", "Okul", "Pirimehmet", "Sanayi", "Sermet", "Sidre", "Sülübey", "Turan", "Vatan", "Yayla", "Yedişehitler", "Yenicami", "Yenice", "Yukarı", "Zafer"],
+        "Aksu": ["Akçaşar", "Bahçeli", "Çay", "Hürriyet", "İmamlar", "İstiklal", "Kurtuluş", "Mantaklar", "Orta", "Pazarcık", "Tepe", "Yukarı"],
+        "Atabey": ["Altunba", "Çeşme", "Gezirler", "Müftü", "Onaç", "Pazar", "Sinan", "Sökmen", "Yeni"],
+        "Eğirdir": ["Ağa", "Altınkum", "Bağbuyan", "Bağlar", "Cami", "Demirkapı", "Dere", "Göktaş", "Hacışeyh", "Hamam", "Hürriyet", "İmaret", "İstasyon", "İstiklal", "Kale", "Katip", "Kızılçubuk", "Konya Bucağı", "Kubbeli", "Menderes", "Pınar Pazarı", "Poyraz", "Sanayi", "Sekibağ", "Seydim", "Yazla", "Yeni", "Yeşilada"],
+        "Gelendost": ["Afşar", "Bahçelievler", "Hüseyin Avni Paşa", "Kırevler", "Muharrem", "Orta", "Selçuk", "Yeni"],
+        "Gönen": ["Alaca Mescit", "Baradız", "Cami", "Göletevleri", "Kasap", "Musalla", "Orta", "Pazar", "Tekke", "Yenice"],
+        "Keçiborlu": ["Aşağı", "Cumhuriyet", "Hacı Köyü", "Hasanbey", "Kaya", "Kuşçular", "Kükürt", "Orta", "Tepecik", "Toki", "Tuzla", "Yeni", "Yenice", "Yukarı"],
+        "Senirkent": ["16 Haziran", "Cumhuriyet", "Hamidiye", "İstiklal", "Kıbrıs", "Süleyman Demirel", "Şeyhler", "Taşmescit", "Turgutlar"],
+        "Sütçüler": ["Başkoz", "Belen", "Birlik", "Cami", "Erenler", "Yeşildere", "Yukarı"],
+        "Şarkikaraağaç": ["Alcıklar", "Aşağı Kale", "Asikale (Asılkale)", "Cami Kebir", "Fatih", "Orta", "Ulvikale"],
+        "Uluborlu": ["Güreşyeri", "Hamideli", "Kabaağaç", "Kösehasan", "Namazgah", "Pazar", "Selçuklu", "Serenler", "Taşköprü", "Topraklık", "Zincirli"],
+        "Yalvaç": ["Abacılar", "Akköprü", "Bağlar", "Bahçelievler", "Cumhuriyet", "Çarşı", "Debbağlar", "Eski", "Eskigeçit", "Fatih", "Görgü Bayram", "Görgü Camii", "Görgüorta", "Kaşaşağı", "Kaşcami", "Kaşhacıbey", "Kaşyukarı", "Kızılca", "Kuşku", "Leblebiciler", "Mescit", "Müderris", "Nalbant", "Pazar Aşağı", "Pazar Yukarı", "Salur", "Sanayi", "Saray", "Sofular", "Yanarık", "Yeni", "Zafer"],
+        "Yenişarbademli": ["Gündoğdu", "Pınarbaşı", "Yenicami", "Yenice"]
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, query, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+        authDomain: "aquanta-88a8b.firebaseapp.com",
+        projectId: "aquanta-88a8b",
+        storageBucket: "aquanta-88a8b.firebasestorage.app",
+        messagingSenderId: "141012428357",
+        appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+        measurementId: "G-3D17C9QRL7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const serverSession = '@Context.Session.GetString("IsLoggedIn")';
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user || serverSession !== "true") {
+            if (user) await signOut(auth);
+            window.location.href = "/Auth/GirisYap";
+            return;
+        }
+        
+        // Kullanıcı adını Firestore'dan çek
+        try {
+            const userDoc = await getDoc(doc(db, "users", user.uid));
+            if (userDoc.exists()) {
+                const globalNameHeader = document.getElementById('user-name-header-global');
+                if (globalNameHeader) globalNameHeader.textContent = userDoc.data().adSoyad;
+            }
+        } catch (e) { console.error(e); }
+
+        await loadLeaderboardData();
+    });
+
+    window.handleLogout = async function() {
+        if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+            try {
+                await fetch('/Auth/ClearSession', { method: 'POST' });
+                await signOut(auth);
+                window.location.replace("/");
+            } catch (e) {
+                window.location.replace("/");
+            }
+        }
+    }
+
+    let allUsers = [];
+    let currentCategory = 'Vatandaş';
+
+    async function loadLeaderboardData() {
+        try {
+            const usersSnap = await getDocs(collection(db, "users"));
+            allUsers = usersSnap.docs.map(doc => {
+                const data = doc.data();
+                return {
+                    id: doc.id,
+                    name: data.adSoyad || "Anonim",
+                    role: data.rol || "Ev",
+                    category: data.rol || "Vatandaş", // Mapping rol to category
+                    district: data.ilce,
+                    neighborhood: data.mahalle,
+                    savings: data.savings || Math.floor(Math.random() * 15000) + 1000, // Mock savings if missing
+                    initials: (data.adSoyad || "??").split(' ').map(n => n[0]).join('').toUpperCase()
+                };
+            });
+            window.filterLeaderboard();
+        } catch (error) {
+            console.error("Error loading leaderboard:", error);
+        }
+    }
+
+    // Call load on start
+    loadLeaderboardData();
+
+    function initFilters() {
+        const districtSelect = document.getElementById('district-select');
+        for (const district in locationData) {
+            const option = document.createElement('option');
+            option.value = district;
+            option.textContent = district;
+            districtSelect.appendChild(option);
+        }
+        window.filterLeaderboard();
+    }
+
+    window.updateNeighborhoods = function() {
+        const district = document.getElementById('district-select').value;
+        const neighborhoodSelect = document.getElementById('neighborhood-select');
+        neighborhoodSelect.innerHTML = '<option value="">Tüm Mahalleler</option>';
+
+        if (district && locationData[district]) {
+            locationData[district].forEach(n => {
+                const option = document.createElement('option');
+                option.value = n;
+                option.textContent = n;
+                neighborhoodSelect.appendChild(option);
+            });
+        }
+        window.filterLeaderboard();
+    }
+
+    window.setCategory = function(category, btn) {
+        currentCategory = category;
+        document.querySelectorAll('.category-btn').forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+            b.classList.add('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-variant/50');
+        });
+        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
+        btn.classList.remove('text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-variant/50');
+        window.filterLeaderboard();
+    }
+
+    window.filterLeaderboard = function() {
+        const district = document.getElementById('district-select').value;
+        const neighborhood = document.getElementById('neighborhood-select').value;
+
+        let filtered = allUsers.filter(u => u.category === currentCategory);
+
+        if (district) {
+            filtered = filtered.filter(u => u.district === district);
+        }
+        if (neighborhood) {
+            filtered = filtered.filter(u => u.neighborhood === neighborhood);
+        }
+
+        // Sort by savings descending
+        filtered.sort((a, b) => b.savings - a.savings);
+
+        renderLeaderboard(filtered);
+    }
+
+    function renderLeaderboard(users) {
+        const podiumContainer = document.getElementById('podium-container');
+        const listContainer = document.getElementById('leaderboard-list');
+
+        // Podium Logic (Top 3)
+        podiumContainer.innerHTML = '';
+        if (users.length > 0) {
+            const podiumData = [
+                users[1], // Rank 2
+                users[0], // Rank 1
+                users[2]  // Rank 3
+            ];
+
+            podiumData.forEach((user, index) => {
+                if (!user) return;
+                const actualRank = (index === 0 ? 2 : (index === 1 ? 1 : 3));
+                const isWinner = actualRank === 1;
+                const order = (index === 0 ? 'order-2 md:order-1' : (index === 1 ? 'order-1 md:order-2' : 'order-3 md:order-3'));
+                const height = (actualRank === 1 ? 'h-80' : (actualRank === 2 ? 'h-64' : 'h-56'));
+                const borderColor = (actualRank === 1 ? 'border-primary' : (actualRank === 2 ? 'border-outline-variant group-hover:border-secondary' : 'border-outline-variant group-hover:border-[#cd7f32]'));
+                const shadow = isWinner ? 'shadow-[0_0_30px_rgba(76,214,251,0.15)]' : '';
+                const roleColor = (user.role === 'Ev' ? 'text-primary' : (user.role === 'Çiftçi' ? 'text-secondary' : 'text-tertiary'));
+                const roleBg = (user.role === 'Ev' ? 'bg-primary/10' : (user.role === 'Çiftçi' ? 'bg-secondary/10' : 'bg-tertiary/10'));
+                const icon = (user.role === 'Ev' ? 'home' : (user.role === 'Çiftçi' ? 'eco' : 'domain'));
+
+                const html = `
+                    <div class="${order} flex flex-col items-center ${isWinner ? 'bg-surface' : 'bg-surface-container-high/60 backdrop-blur-xl'} border ${borderColor} ${shadow} rounded-t-3xl rounded-b-xl p-6 relative group transition-colors duration-300 ${height} justify-end">
+                        <div class="absolute -top-${isWinner ? '14' : (actualRank === 2 ? '10' : '8')} w-${isWinner ? '28' : (actualRank === 2 ? '20' : '16')} h-${isWinner ? '28' : (actualRank === 2 ? '20' : '16')} rounded-full border-${isWinner ? '4' : '2'} ${isWinner ? 'border-primary' : (actualRank === 2 ? 'border-outline' : 'border-[#cd7f32]')} bg-surface-container-highest flex items-center justify-center overflow-hidden shadow-lg">
+                            ${user.avatar ? `<img src="${user.avatar}" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center bg-surface-variant text-on-surface font-bold text-xl">${user.initials}</div>`}
+                        </div>
+                        ${isWinner ? `<div class="absolute -top-16 text-primary drop-shadow-[0_0_10px_rgba(76,214,251,0.8)]"><span class="material-symbols-outlined text-5xl">crown</span></div>` : ''}
+                        <div class="text-center mt-${isWinner ? '12' : '8'}">
+                            <span class="font-h${actualRank} text-h${actualRank} ${actualRank === 1 ? 'text-primary' : (actualRank === 2 ? 'text-outline' : 'text-[#cd7f32]')}">#${actualRank}</span>
+                            <h3 class="font-h3 text-h3 text-on-surface mt-2 ${isWinner ? 'font-bold' : ''}">${user.name}</h3>
+                            <div class="inline-flex items-center gap-1 ${roleBg} px-3 py-1 rounded-full mt-3">
+                                <span class="material-symbols-outlined text-sm ${roleColor}">${icon}</span>
+                                <span class="font-label-caps text-label-caps ${roleColor}">${user.role}</span>
+                            </div>
+                            <p class="font-h${actualRank} text-h${actualRank} text-primary mt-${actualRank === 1 ? '6' : '4'}">${(user.savings/1000).toFixed(1)}k L</p>
+                        </div>
+                    </div>
+                `;
+                podiumContainer.innerHTML += html;
+            });
+        }
+
+        // List Logic (4+)
+        listContainer.innerHTML = '';
+        const listData = users.slice(3);
+        listData.forEach((user, index) => {
+            const rank = index + 4;
+            const icon = (user.role === 'Ev' ? 'home' : (user.role === 'Çiftçi' ? 'eco' : 'domain'));
+            const color = (user.role === 'Ev' ? 'text-primary' : (user.role === 'Çiftçi' ? 'text-secondary' : 'text-tertiary'));
+            
+            const html = `
+                <div class="grid grid-cols-12 gap-4 items-center bg-surface-container-lowest/80 backdrop-blur-lg border border-outline-variant p-4 rounded-xl hover:border-primary/50 transition-all group">
+                    <div class="col-span-1 text-center font-h3 text-h3 text-on-surface-variant group-hover:text-primary transition-colors">${rank}</div>
+                    <div class="col-span-5 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-bold">
+                            ${user.initials || user.name.substring(0, 2).toUpperCase()}
+                        </div>
+                        <div>
+                            <div class="font-body-md text-body-md text-on-surface font-semibold">${user.name}</div>
+                            <div class="flex items-center gap-1 mt-0.5">
+                                <span class="material-symbols-outlined text-[14px] ${color}">${icon}</span>
+                                <span class="text-xs text-on-surface-variant">${user.role}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-span-6 flex items-center justify-end gap-4">
+                        <div class="hidden sm:block w-full max-w-[200px] h-2 bg-surface-variant rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-secondary to-primary w-[${Math.min(100, (user.savings/15000)*100)}%] rounded-full shadow-[0_0_10px_rgba(0,180,216,0.5)]"></div>
+                        </div>
+                        <span class="font-h3 text-h3 text-primary whitespace-nowrap">${user.savings.toLocaleString()} L</span>
+                    </div>
+                </div>
+            `;
+            listContainer.innerHTML += html;
+        });
+
+        if (users.length === 0) {
+            listContainer.innerHTML = '<div class="text-center py-10 text-on-surface-variant">Bu kriterlere uygun sonuç bulunamadı.</div>';
+        }
+
+
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initFilters);
+</script>
+
+<!-- Chatbot Widget -->
+<div id="chatbot-container" class="fixed bottom-6 right-6 z-[100] flex flex-col items-end">
+    <div id="chatbot-window" class="hidden mb-4 w-80 h-96 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl flex flex-col overflow-hidden transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+        <div class="bg-cyan-500/20 p-3 flex justify-between items-center border-b border-white/10">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-cyan-400">robot_2</span>
+                <span class="font-bold text-sm text-cyan-300">AQUANTA Asistan</span>
+            </div>
+            <button onclick="window.toggleChatbot()" class="text-slate-400 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        <div id="chatbot-messages" class="flex-1 p-3 overflow-y-auto flex flex-col gap-3 font-body-md text-sm text-white">
+            <div class="bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-white/5 text-white">
+                Merhaba! Size nasıl yardımcı olabilirim?
+            </div>
+        </div>
+        <div class="p-3 border-t border-white/10 bg-black/40 flex gap-2">
+            <input type="text" id="chatbot-input" placeholder="Mesajınızı yazın..." class="flex-1 !bg-[#020813] !text-white border border-white/10 rounded-full px-3 py-1.5 text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400" onkeypress="window.handleChatKeyPress(event)" />
+            <button onclick="window.sendChatMessage()" class="bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/40 transition-colors p-1.5 rounded-full flex items-center justify-center border border-cyan-500/30">
+                <span class="material-symbols-outlined text-sm">send</span>
+            </button>
+        </div>
+    </div>
+    <button onclick="window.toggleChatbot()" class="bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] w-14 h-14 rounded-full flex items-center justify-center text-[#001f27] shadow-[0_0_15px_rgba(0,180,216,0.4)] hover:shadow-[0_0_25px_rgba(0,180,216,0.6)] hover:scale-105 transition-all">
+        <span class="material-symbols-outlined text-2xl">chat</span>
+    </button>
+</div>
+
+<script>
+    window.toggleChatbot = function() {
+        const chatWindow = document.getElementById('chatbot-window');
+        if (chatWindow) chatWindow.classList.toggle('hidden');
+    };
+
+    window.handleChatKeyPress = function(e) {
+        if (e.key === 'Enter') {
+            window.sendChatMessage();
+        }
+    };
+
+    window.sendChatMessage = async function() {
+        const input = document.getElementById('chatbot-input');
+        const message = input.value.trim();
+        if (!message) return;
+
+        const messagesContainer = document.getElementById('chatbot-messages');
+
+        const userMsgDiv = document.createElement('div');
+        userMsgDiv.className = 'bg-cyan-500/20 p-2 rounded-lg rounded-tr-none self-end max-w-[85%] border border-cyan-500/30 text-white';
+        userMsgDiv.textContent = message;
+        messagesContainer.appendChild(userMsgDiv);
+        
+        input.value = '';
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        const typingDiv = document.createElement('div');
+        typingDiv.id = 'chatbot-typing';
+        typingDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start border border-white/5 text-xs text-slate-300';
+        typingDiv.textContent = 'Yazıyor...';
+        messagesContainer.appendChild(typingDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        try {
+            const response = await fetch('/api/Chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById('chatbot-typing')?.remove();
+                const botMsgDiv = document.createElement('div');
+                botMsgDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-white/5 whitespace-pre-wrap text-white';
+                botMsgDiv.textContent = data.answer;
+                messagesContainer.appendChild(botMsgDiv);
+            } else {
+                throw new Error('Server error');
+            }
+        } catch (error) {
+            document.getElementById('chatbot-typing')?.remove();
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'bg-red-500/20 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-red-500/30 text-xs text-red-200';
+            errorDiv.textContent = 'Bağlantı hatası oluştu.';
+            messagesContainer.appendChild(errorDiv);
+        }
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    };
+</script>

@@ -1,0 +1,21 @@
+## User secrets & sensitive credentials
+aquanta-88a8b-firebase-adminsdk-fbsvc-e810fb282d.json
+keys/
+appsettings.Development.json
+
+## Build outputs
+bin/
+obj/
+[Db]ebug/
+[Rr]elease/
+
+## IDE and system files
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+.DS_Store
+
+## AI Agent workspace files
+brain/

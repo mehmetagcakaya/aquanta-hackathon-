@@ -1,0 +1,415 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AQUANTA - Kayıtlar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#4cd6fb",
+                        "surface-container-high": "#202b36",
+                        "on-tertiary": "#273046",
+                        "surface-container-lowest": "#050f19",
+                        "surface-variant": "#2b3641",
+                        "outline": "#869398",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "tertiary-fixed": "#d9e2fe",
+                        "inverse-on-surface": "#27313c",
+                        "on-surface": "#d8e3f2",
+                        "inverse-primary": "#00677d",
+                        "surface-dim": "#09141e",
+                        "on-primary": "#003642",
+                        "inverse-surface": "#d8e3f2",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#bdc6e1",
+                        "on-primary-fixed": "#001f27",
+                        "secondary-container": "#00a7c0",
+                        "tertiary": "#bdc6e1",
+                        "error-container": "#93000a",
+                        "primary-fixed-dim": "#4cd6fb",
+                        "secondary": "#58d6f1",
+                        "surface-container-highest": "#2b3641",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "surface-container": "#16212b",
+                        "on-tertiary-fixed": "#121b30",
+                        "on-surface-variant": "#bcc9ce",
+                        "on-error": "#690005",
+                        "background": "#09141e",
+                        "surface-bright": "#303a46",
+                        "surface": "#09141e",
+                        "on-secondary": "#00363f",
+                        "on-tertiary-fixed-variant": "#3d465d",
+                        "on-secondary-container": "#003640",
+                        "tertiary-container": "#9ca5bf",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "on-background": "#d8e3f2",
+                        "outline-variant": "#3d494d",
+                        "secondary-fixed": "#a7edff",
+                        "primary-container": "#00b4d8",
+                        "surface-container-low": "#121d27",
+                        "primary-fixed": "#b3ebff",
+                        "on-secondary-fixed": "#001f25",
+                        "surface-tint": "#4cd6fb",
+                        "on-tertiary-container": "#323b51",
+                        "on-primary-container": "#00414f",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "gutter": "16px",
+                        "stack-md": "24px",
+                        "unit": "8px",
+                        "stack-sm": "12px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Space Grotesk"],
+                        "h1": ["Space Grotesk"],
+                        "body-md": ["Manrope"],
+                        "h3": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h2": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "h3": ["24px", {"lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #040D21; /* Overriding for specific requested deep navy, though sticking to theme where possible */
+            background-image: radial-gradient(circle at 50% -20%, rgba(0, 180, 216, 0.15) 0%, transparent 70%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(76, 214, 251, 0.5);
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.15);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(76, 214, 251, 0.5);
+        }
+        .btn-glow {
+            box-shadow: 0 0 15px rgba(0, 180, 216, 0.4);
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 25px rgba(0, 180, 216, 0.6);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex overflow-x-hidden">
+@await Html.PartialAsync("_PostLoginHeader")
+<!-- Main Content Canvas -->
+<main class="flex-1 p-container-padding pt-32 min-h-screen">
+<!-- Header Section -->
+<div class="mb-stack-lg max-w-7xl mx-auto flex justify-between items-end">
+    <div>
+        <h1 class="font-h1 text-h1 text-primary text-glow mb-2">Tüketim Kayıtları</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Geçmiş veri akışları ve su tüketim logları.</p>
+    </div>
+</div>
+<!-- Controls Section -->
+<div class="mb-stack-lg max-w-7xl mx-auto flex flex-col md:flex-row gap-gutter items-center justify-between">
+<div class="relative w-full md:w-96">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-[#020817] border border-white/10 text-on-surface rounded-lg py-3 pl-12 pr-4 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary focus:shadow-[inset_0_0_10px_rgba(0,180,216,0.2)] transition-all font-body-md text-body-md" placeholder="Kayıt ara (örn: EV_001)..." type="text" id="searchInput"/>
+</div>
+<div class="flex gap-gutter w-full md:w-auto">
+<button onclick="loadRecords()" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-primary text-primary hover:bg-primary/10 transition-colors font-label-caps text-label-caps tracking-widest uppercase">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                    Yenile
+                </button>
+</div>
+</div>
+<!-- Records Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-stack-md max-w-7xl mx-auto pb-stack-lg" id="recordsGrid">
+    <div class="text-center col-span-full py-12" id="loadingState">
+        <span class="material-symbols-outlined text-4xl text-primary animate-spin">refresh</span>
+        <p class="text-on-surface-variant mt-4">Kayıtlar yükleniyor...</p>
+    </div>
+</div>
+
+<template id="recordTemplate">
+    <div class="glass-card rounded-xl p-6 flex flex-col gap-6">
+        <div class="flex justify-between items-start">
+            <div class="flex items-center gap-2 text-on-surface-variant font-body-md text-sm">
+                <span class="material-symbols-outlined text-base">calendar_today</span>
+                <span class="record-date"></span>
+            </div>
+            <div class="record-badge px-3 py-1 rounded-full text-xs flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full badge-dot"></span>
+                <span class="badge-text"></span>
+            </div>
+        </div>
+        <div>
+            <div class="font-h2 text-h2 text-white mb-1 flex items-end gap-2">
+                <span class="record-amount"></span> <span class="font-body-md text-lg text-outline pb-1">L</span>
+            </div>
+            <div class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">router</span>
+                <span class="record-source"></span>
+            </div>
+            <div class="text-xs text-outline mt-1 font-mono record-id"></div>
+        </div>
+        <div class="mt-auto pt-4 border-t border-white/5 flex justify-end">
+            <div class="text-primary/40 flex items-center gap-1 font-body-md text-[10px] uppercase tracking-tighter italic">
+                IoT Sensör Verisi - Düzenlenemez
+            </div>
+        </div>
+    </div>
+</template>
+</main>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+        authDomain: "aquanta-88a8b.firebaseapp.com",
+        projectId: "aquanta-88a8b",
+        storageBucket: "aquanta-88a8b.firebasestorage.app",
+        messagingSenderId: "141012428357",
+        appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+        measurementId: "G-3D17C9QRL7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let currentUserUid = null;
+
+    const serverSession = '@Context.Session.GetString("IsLoggedIn")';
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user || serverSession !== "true") {
+            if (user) await signOut(auth);
+            window.location.href = "/Auth/GirisYap";
+            return;
+        }
+        
+        currentUserUid = user.uid;
+        
+        // Kullanıcı adını Firestore'dan çek
+        try {
+            const userDoc = await getDoc(doc(db, "users", user.uid));
+            if (userDoc.exists()) {
+                const globalNameHeader = document.getElementById('user-name-header-global');
+                if (globalNameHeader) globalNameHeader.textContent = userDoc.data().adSoyad;
+            }
+        } catch (e) { console.error(e); }
+
+        await loadRecords();
+    });
+
+    window.handleLogout = async function() {
+        if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+            try {
+                await fetch('/Auth/ClearSession', { method: 'POST' });
+                await signOut(auth);
+                window.location.replace("/");
+            } catch (e) {
+                window.location.replace("/");
+            }
+        }
+    }
+
+    window.loadRecords = async function() {
+        if (!currentUserUid) return;
+        
+        const grid = document.getElementById("recordsGrid");
+        const loadingState = document.getElementById("loadingState");
+        
+        loadingState.style.display = 'block';
+        grid.innerHTML = '';
+        grid.appendChild(loadingState);
+
+        try {
+            const response = await fetch('/api/Analytics/GetUserLogs');
+            if (!response.ok) throw new Error("Veri çekilemedi");
+            
+            const logs = await response.json();
+            
+            grid.innerHTML = ''; // Temizle
+
+            if (logs.length === 0) {
+                grid.innerHTML = `
+                    <div class="text-center col-span-full py-12">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant">info</span>
+                        <p class="text-on-surface-variant mt-4">Henüz bir tüketim kaydı bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const template = document.getElementById("recordTemplate");
+
+            logs.forEach((log) => {
+                const clone = template.content.cloneNode(true);
+                
+                clone.querySelector(".record-date").textContent = log.tarihSaat;
+                clone.querySelector(".record-amount").textContent = log.miktar.toFixed(1);
+                clone.querySelector(".record-source").textContent = log.cihazBilgisi;
+                clone.querySelector(".record-id").textContent = `ID: ${log.id}`;
+                
+                const badgeText = clone.querySelector(".badge-text");
+                const badgeDot = clone.querySelector(".badge-dot");
+                const badge = clone.querySelector(".record-badge");
+                
+                badgeText.textContent = log.durum;
+                
+                if (log.durum === "Normal") {
+                    badge.classList.add("bg-emerald-500/10", "border", "border-emerald-500/30", "text-emerald-400");
+                    badgeDot.classList.add("bg-emerald-400");
+                } else if (log.durum === "Yüksek") {
+                    badge.classList.add("bg-orange-500/10", "border", "border-orange-500/30", "text-orange-400");
+                    badgeDot.classList.add("bg-orange-400", "animate-pulse");
+                } else {
+                    badge.classList.add("bg-cyan-500/10", "border", "border-cyan-500/30", "text-cyan-400");
+                    badgeDot.classList.add("bg-cyan-400");
+                }
+
+                grid.appendChild(clone);
+            });
+            
+        } catch (e) {
+            console.error("Error loading records: ", e);
+            grid.innerHTML = '<div class="text-center col-span-full py-12 text-error">Kayıtlar yüklenirken bir hata oluştu.</div>';
+        }
+    }
+
+    // Arama Filtreleme
+    document.getElementById("searchInput").addEventListener("keyup", function(e) {
+        const term = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll("#recordsGrid > .glass-card");
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            card.style.display = text.includes(term) ? 'flex' : 'none';
+        });
+    });
+
+</script>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-[100] flex flex-col items-end">
+        <div id="chatbot-window" class="hidden mb-4 w-80 h-96 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl flex flex-col overflow-hidden transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+            <div class="bg-cyan-500/20 p-3 flex justify-between items-center border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-cyan-400">robot_2</span>
+                    <span class="font-bold text-sm text-cyan-300">AQUANTA Asistan</span>
+                </div>
+                <button onclick="window.toggleChatbot()" class="text-slate-400 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+            <div id="chatbot-messages" class="flex-1 p-3 overflow-y-auto flex flex-col gap-3 font-body-md text-sm text-white">
+                <div class="bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-white/5 text-white">
+                    Merhaba! Size nasıl yardımcı olabilirim?
+                </div>
+            </div>
+            <div class="p-3 border-t border-white/10 bg-black/40 flex gap-2">
+                <input type="text" id="chatbot-input" placeholder="Mesajınızı yazın..." class="flex-1 !bg-[#020813] !text-white border border-white/10 rounded-full px-3 py-1.5 text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400" onkeypress="window.handleChatKeyPress(event)" />
+                <button onclick="window.sendChatMessage()" class="bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/40 transition-colors p-1.5 rounded-full flex items-center justify-center border border-cyan-500/30">
+                    <span class="material-symbols-outlined text-sm">send</span>
+                </button>
+            </div>
+        </div>
+        <button onclick="window.toggleChatbot()" class="bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] w-14 h-14 rounded-full flex items-center justify-center text-[#001f27] shadow-[0_0_15px_rgba(0,180,216,0.4)] hover:shadow-[0_0_25px_rgba(0,180,216,0.6)] hover:scale-105 transition-all">
+            <span class="material-symbols-outlined text-2xl">chat</span>
+        </button>
+    </div>
+
+    <script>
+        window.toggleChatbot = function() {
+            const chatWindow = document.getElementById('chatbot-window');
+            if (chatWindow) chatWindow.classList.toggle('hidden');
+        };
+
+        window.handleChatKeyPress = function(e) {
+            if (e.key === 'Enter') {
+                window.sendChatMessage();
+            }
+        };
+
+        window.sendChatMessage = async function() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatbot-messages');
+
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'bg-cyan-500/20 p-2 rounded-lg rounded-tr-none self-end max-w-[85%] border border-cyan-500/30 text-white';
+            userMsgDiv.textContent = message;
+            messagesContainer.appendChild(userMsgDiv);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'chatbot-typing';
+            typingDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start border border-white/5 text-xs text-slate-300';
+            typingDiv.textContent = 'Yazıyor...';
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            try {
+                const response = await fetch('/api/Chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('chatbot-typing')?.remove();
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-white/5 whitespace-pre-wrap text-white';
+                    botMsgDiv.textContent = data.answer;
+                    messagesContainer.appendChild(botMsgDiv);
+                } else {
+                    throw new Error('Server error');
+                }
+            } catch (error) {
+                document.getElementById('chatbot-typing')?.remove();
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-red-500/20 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-red-500/30 text-xs text-red-200';
+                errorDiv.textContent = 'Bağlantı hatası oluştu.';
+                messagesContainer.appendChild(errorDiv);
+            }
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        };
+    </script>
+</body></html>

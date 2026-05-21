@@ -1,0 +1,106 @@
+<!-- Unified Authenticated Header -->
+<header class="fixed top-0 left-0 right-0 h-20 bg-slate-950/60 backdrop-blur-3xl border-b border-white/5 z-[100] flex items-center px-8 shadow-2xl font-['Space_Grotesk']">
+    <!-- Left: Logo -->
+    <div class="flex-1">
+        <a asp-controller="Home" asp-action="Dashboard" class="flex items-center gap-3 hover:scale-[1.02] transition-transform">
+            <img src="/img/logo.png" alt="AQUANTA" class="h-10 w-auto drop-shadow-[0_0_15px_rgba(76,214,251,0.4)]" />
+        </a>
+    </div>
+    
+    <!-- Center: Navigation -->
+    <nav class="hidden md:flex items-center gap-10">
+        @{
+            var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        }
+        <a asp-controller="Home" asp-action="Dashboard" 
+           class="@(currentAction == "Dashboard" ? "text-primary font-bold border-b-2 border-primary pb-1" : "text-slate-400 font-medium") hover:text-primary transition-all text-xs tracking-[0.2em] uppercase">Panel</a>
+        
+        <a asp-controller="Home" asp-action="Skorbord" 
+           class="@(currentAction == "Skorbord" ? "text-primary font-bold border-b-2 border-primary pb-1" : "text-slate-400 font-medium") hover:text-primary transition-all text-xs tracking-[0.2em] uppercase">Skorbord</a>
+        
+        <a asp-controller="Home" asp-action="Analizler" 
+           class="@(currentAction == "Analizler" ? "text-primary font-bold border-b-2 border-primary pb-1" : "text-slate-400 font-medium") hover:text-primary transition-all text-xs tracking-[0.2em] uppercase">Analizler</a>
+        
+        <a asp-controller="Home" asp-action="Kayitlar" 
+           class="@(currentAction == "Kayitlar" ? "text-primary font-bold border-b-2 border-primary pb-1" : "text-slate-400 font-medium") hover:text-primary transition-all text-xs tracking-[0.2em] uppercase">Kayıtlar</a>
+    </nav>
+    
+    <!-- Right: Actions -->
+    <div class="flex-1 flex justify-end items-center gap-4">
+        <!-- Notifications -->
+        <div class="relative">
+            <button onclick="toggleGlobalNotifications()" class="text-slate-400 hover:text-primary transition-colors p-2 rounded-full border border-white/10 flex items-center justify-center relative group bg-white/5">
+                <span class="material-symbols-outlined text-[22px]">notifications</span>
+                <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-slate-950 animate-pulse"></span>
+            </button>
+            
+            <!-- Notification Box -->
+            <div id="global-notification-box" class="hidden absolute right-0 mt-4 w-80 bg-slate-900/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] z-[110] overflow-hidden">
+                <div class="p-4 border-b border-white/10 flex justify-between items-center">
+                    <h4 class="text-sm font-bold text-white">Bildirimler</h4>
+                    <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-bold">2 Yeni</span>
+                </div>
+                <div class="max-h-[300px] overflow-y-auto">
+                    <div class="p-4 border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer">
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary text-lg">water_drop</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Tasarruf Hedefi!</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Bugünkü su tasarrufunuz arttı.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-3 text-center bg-white/5">
+                    <button class="text-[10px] text-primary hover:underline font-bold uppercase tracking-widest">Tümünü Gör</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Pill -->
+        <a asp-controller="User" asp-action="Profil" class="flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-[#0B1527] hover:bg-[#16213a] transition-all group shadow-lg">
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:border-primary/60 transition-all">
+                <span class="material-symbols-outlined text-primary text-xl">person</span>
+            </div>
+            <span id="user-name-header-global" class="text-xs font-bold text-slate-200 group-hover:text-white transition-colors">Yükleniyor...</span>
+        </a>
+        
+        <!-- Logout -->
+        <button onclick="handleGlobalLogout()" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-primary hover:bg-primary/10 transition-all bg-white/5 group shadow-lg">
+            <span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform">logout</span>
+        </button>
+    </div>
+</header>
+
+<script>
+    function toggleGlobalNotifications() {
+        const box = document.getElementById('global-notification-box');
+        if (box) box.classList.toggle('hidden');
+    }
+
+    // Close on click outside
+    window.addEventListener('click', function(e) {
+        const box = document.getElementById('global-notification-box');
+        if (!box) return;
+        const btn = e.target.closest('button[onclick="toggleGlobalNotifications()"]');
+        if (!box.contains(e.target) && !btn) {
+            box.classList.add('hidden');
+        }
+    });
+
+    window.handleGlobalLogout = async function() {
+        if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+            try {
+                await fetch('/Auth/ClearSession', { method: 'POST' });
+                if (typeof auth !== 'undefined' && typeof signOut !== 'undefined') {
+                    await signOut(auth);
+                }
+                window.location.replace("/");
+            } catch (e) {
+                window.location.replace("/");
+            }
+        }
+    }
+</script>

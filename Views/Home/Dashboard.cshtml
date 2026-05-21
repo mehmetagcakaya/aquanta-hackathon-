@@ -1,0 +1,676 @@
+@model IEnumerable<AquantaWeb.Models.IoT.NodeProfile>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AQUANTA Paneli</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#003640",
+                        "on-tertiary": "#273046",
+                        "on-error": "#690005",
+                        "tertiary-container": "#9ca5bf",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "secondary": "#58d6f1",
+                        "surface-variant": "#2b3641",
+                        "on-secondary-fixed": "#001f25",
+                        "surface-container-high": "#202b36",
+                        "primary-container": "#00b4d8",
+                        "on-tertiary-fixed-variant": "#3d465d",
+                        "surface-container-lowest": "#050f19",
+                        "surface-bright": "#303a46",
+                        "error-container": "#93000a",
+                        "surface-dim": "#09141e",
+                        "surface-container-highest": "#2b3641",
+                        "inverse-primary": "#00677d",
+                        "background": "#09141e",
+                        "on-surface-variant": "#bcc9ce",
+                        "surface-container": "#16212b",
+                        "secondary-fixed": "#a7edff",
+                        "tertiary-fixed-dim": "#bdc6e1",
+                        "secondary-container": "#00a7c0",
+                        "primary-fixed": "#b3ebff",
+                        "on-primary-container": "#00414f",
+                        "error": "#ffb4ab",
+                        "surface-container-low": "#121d27",
+                        "surface": "#09141e",
+                        "outline-variant": "#3d494d",
+                        "on-primary-fixed": "#001f27",
+                        "on-tertiary-fixed": "#121b30",
+                        "outline": "#869398",
+                        "on-tertiary-container": "#323b51",
+                        "surface-tint": "#4cd6fb",
+                        "on-secondary": "#00363f",
+                        "inverse-on-surface": "#27313c",
+                        "tertiary-fixed": "#d9e2fe",
+                        "inverse-surface": "#d8e3f2",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "tertiary": "#bdc6e1",
+                        "on-background": "#d8e3f2",
+                        "on-surface": "#d8e3f2",
+                        "primary": "#4cd6fb",
+                        "on-primary": "#003642",
+                        "primary-fixed-dim": "#4cd6fb",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "on-error-container": "#ffdad6"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "unit": "8px",
+                        "stack-md": "24px",
+                        "gutter": "16px",
+                        "container-padding": "24px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px"
+                    },
+                    fontFamily: {
+                        "h1": ["Space Grotesk"],
+                        "h2": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "h3": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    fontSize: {
+                        "h1": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "h2": ["32px", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", letterSpacing: "0.01em", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.6", letterSpacing: "0.01em", fontWeight: "400" }],
+                        "h3": ["24px", { lineHeight: "1.3", letterSpacing: "0em", fontWeight: "500" }],
+                        "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .topo-bg {
+            background-color: #040D21;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10c20 0 20 20 40 20s20-20 40-20 20 20 40 20M10 30c20 0 20 20 40 20s20-20 40-20 20 20 40 20' stroke='rgba(255,255,255,0.03)' fill='none' stroke-width='1'/%3E%3C/svg%3E");
+        }
+
+        .glow-cyan {
+            text-shadow: 0 0 10px rgba(0, 180, 216, 0.6);
+        }
+
+        .donut-glow {
+            filter: drop-shadow(0 0 15px rgba(0, 180, 216, 0.4));
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: #09141e;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="topo-bg text-on-surface font-body-md min-h-screen pb-24 md:pb-0">
+    <div id="loading" class="loading-overlay">
+        <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+    </div>
+
+    @await Html.PartialAsync("_PostLoginHeader")
+
+    <main class="max-w-7xl mx-auto px-container-padding pt-32 pb-stack-lg flex flex-col gap-stack-lg">
+        <!-- Welcome Header -->
+        <section class="flex flex-col gap-unit">
+            <h1 class="font-h1 text-h1 text-on-surface">Merhaba, <span id="welcome-name">...</span></h1>
+            <p id="leadership-katki" class="font-h3 text-h3 text-primary glow-cyan">Bugün Isparta liderliğine katkın: +250 Litre</p>
+        </section>
+
+        <!-- Main Dashboard Centerpiece -->
+        <div class="flex justify-center w-full">
+            <div class="w-full max-w-4xl bg-white/5 backdrop-blur-[20px] rounded-2xl border border-white/10 p-10 flex flex-col items-center justify-center relative overflow-hidden group hover:border-primary/50 transition-colors duration-500 shadow-[0_0_30px_rgba(0,180,216,0.05)] hover:shadow-[0_0_50px_rgba(0,180,216,0.15)]">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[80px] pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-[80px] pointer-events-none"></div>
+                
+                <div class="relative w-72 h-72 donut-glow flex items-center justify-center mb-8">
+                    <svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+                        <circle cx="50" cy="50" fill="none" r="45" stroke="rgba(255,255,255,0.05)" stroke-width="6"></circle>
+                        <circle id="saving-radial-bar" class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="none" r="45" stroke="url(#cyanGradient)" stroke-dasharray="283" stroke-dashoffset="283" stroke-width="8" stroke-linecap="round"></circle>
+                        <defs>
+                            <lineargradient id="cyanGradient" x1="0%" x2="100%" y1="0%" x2="0%">
+                                <stop offset="0%" stop-color="#00B4D8"></stop>
+                                <stop offset="100%" stop-color="#48CAE4"></stop>
+                            </lineargradient>
+                        </defs>
+                    </svg>
+                    <div class="absolute flex flex-col items-center text-center">
+                        <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-[0.2em] mb-2 text-[11px]">Aylık Su Tasarrufun</span>
+                        <span id="monthly-saving-val" class="font-h1 text-h1 text-on-surface font-bold drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">0 L</span>
+                    </div>
+                </div>
+
+                <!-- Comparison Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl mt-4">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center gap-2 group/stat hover:bg-white/10 transition-all">
+                        <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mb-1">Geçen Aya Göre Tasarruf</span>
+                        <div class="flex items-center gap-3">
+                            <div id="growth-icon-container" class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-green-400 border border-green-500/20">
+                                <span id="growth-icon" class="material-symbols-outlined">trending_up</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span id="monthly-growth-perc" class="text-2xl font-bold text-green-400">+0%</span>
+                                <span class="text-xs text-on-surface-variant font-medium">Verimlilik Artışı</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center gap-2 group/stat hover:bg-white/10 transition-all">
+                        <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest mb-1">Kar Edilen Su Miktarı</span>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary border border-primary/20">
+                                <span class="material-symbols-outlined">water_drop</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span id="profit-water-val" class="text-2xl font-bold text-primary">0 L</span>
+                                <span class="text-xs text-on-surface-variant font-medium">Litre Bazında Kazanç</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="bg-white/5 backdrop-blur-[20px] rounded-xl border border-white/10 overflow-hidden w-full flex flex-col">
+            <div class="px-container-padding py-4 border-b border-white/10 bg-surface-container/30 flex justify-between items-center">
+                <h3 class="font-h3 text-h3 text-on-surface">Son Aktiviteler</h3>
+                <span class="text-[10px] bg-primary/20 text-primary px-2 py-0.5 rounded-full font-bold uppercase tracking-widest">Canlı Akış</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/5 bg-surface-dim/20 font-label-caps text-label-caps text-on-surface-variant uppercase text-[11px]">
+                            <th class="px-container-padding py-3 font-medium">Tarih/Saat</th>
+                            <th class="px-container-padding py-3 font-medium">Kategori</th>
+                            <th class="px-container-padding py-3 font-medium">Tüketim (Litre)</th>
+                            <th class="px-container-padding py-3 font-medium">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activities-table-body" class="font-body-md text-body-md text-on-surface">
+                        <!-- JS ile dinamik doldurulacak -->
+                        <tr class="border-b border-white/5 animate-pulse">
+                            <td colspan="4" class="px-container-padding py-8 text-center text-on-surface-variant italic">Aktiviteler senkronize ediliyor...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Real-Time IoT Node Tracking & Information Theory Analysis -->
+        <div class="bg-white/5 backdrop-blur-[20px] rounded-xl border border-white/10 overflow-hidden w-full flex flex-col gap-stack-sm p-container-padding">
+            <h3 class="font-h3 text-h3 text-on-surface mb-2 font-bold tracking-tight">Gerçek Zamanlı Tüketim Takibi & Gelecek Projeksiyonu</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-md">
+                
+                <!-- Left Panel: Account Info Card (Görev 1: 1 Hesap = 1 Mekan) -->
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="border border-white/10 rounded-xl bg-surface-container/30 p-6 flex flex-col gap-4 relative overflow-hidden group hover:border-primary/40 transition-all duration-300">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 shadow-[0_0_15px_rgba(76,214,251,0.2)]">
+                                <span class="material-symbols-outlined text-primary">location_home</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <h4 id="card-account-name" class="font-bold text-on-surface tracking-tight text-lg">Yükleniyor...</h4>
+                                <span id="card-role" class="text-[10px] text-primary uppercase font-black tracking-widest bg-primary/10 px-2 py-0.5 rounded w-fit">Profil Belirleniyor</span>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-gradient-to-r from-white/20 to-transparent w-full my-2"></div>
+
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-on-surface-variant font-medium">Konum:</span>
+                                <span class="text-on-surface font-bold">Isparta / Merkez</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-on-surface-variant font-medium">Günlük Limit:</span>
+                                <span id="card-limit" class="text-secondary font-black shadow-sm">0 L</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-on-surface-variant font-medium">Düğüm ID:</span>
+                                <span id="card-node-id" class="text-xs font-mono text-slate-500 bg-white/5 px-1.5 py-0.5 rounded">...</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-4 bg-primary/5 border border-primary/10 rounded-lg backdrop-blur-sm relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+                            <p class="text-[10px] text-primary/80 uppercase font-black mb-1.5 tracking-tighter">Yapay Zeka Analiz Özeti</p>
+                            <p id="card-status-desc" class="text-xs text-on-surface/90 leading-relaxed font-medium">Analiz motoru verileri işliyor...</p>
+                        </div>
+                    </div>
+
+                    <!-- Mini Stats Below Card -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-surface-container/30 border border-white/10 p-4 rounded-xl flex flex-col gap-1 hover:bg-white/5 transition-all">
+                            <span class="text-[10px] text-on-surface-variant uppercase font-black tracking-widest">KL Sapması</span>
+                            <span id="entropy-kl-val" class="text-xl font-bold text-on-surface">0.000</span>
+                        </div>
+                        <div class="bg-surface-container/30 border border-white/10 p-4 rounded-xl flex flex-col gap-1 hover:bg-white/5 transition-all">
+                            <span class="text-[10px] text-on-surface-variant uppercase font-black tracking-widest">Permütasyon</span>
+                            <span id="entropy-pe-val" class="text-xl font-bold text-on-surface">0.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Forecasting Area (Görev 3: ApexCharts) -->
+                <div class="lg:col-span-8 border border-white/10 rounded-xl bg-surface-container/30 p-4 flex flex-col gap-4 relative min-h-[480px] shadow-inner">
+                    <div id="no-node-selected" class="absolute inset-0 flex items-center justify-center bg-surface-container/80 backdrop-blur-sm z-10 rounded-xl hidden">
+                        <p class="text-on-surface-variant font-body-md animate-pulse">Veriler senkronize ediliyor...</p>
+                    </div>
+
+                    <div class="flex justify-between items-center bg-surface-dim/40 p-5 rounded-xl border border-white/5 backdrop-blur-md">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] text-on-surface-variant uppercase font-black tracking-widest mb-1">Mevcut Toplam Tüketim</span>
+                            <div class="flex items-baseline gap-1">
+                                <span id="detail-total-usage" class="text-3xl font-black text-primary drop-shadow-[0_0_10px_rgba(76,214,251,0.3)]">0.00</span>
+                                <span class="text-xs font-bold text-primary/60">Litre</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-8">
+                            <div class="flex flex-col items-end">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-black tracking-widest mb-1">Gün Sonu Beklentisi</span>
+                                <div class="flex items-baseline gap-1">
+                                    <span id="detail-projected-level" class="text-3xl font-black text-secondary">0.00</span>
+                                    <span class="text-xs font-bold text-secondary/60">Litre</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow w-full h-[300px]">
+                        <div id="liveTrackingChart" class="w-full h-full"></div>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-auto pt-4 border-t border-white/5 px-2">
+                         <div class="flex items-center gap-6">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 bg-primary rounded-sm shadow-[0_0_8px_rgba(76,214,251,0.5)]"></div>
+                                <span class="text-[10px] text-on-surface/70 uppercase font-bold tracking-tighter">Gerçekleşen Akış</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-0.5 border-t-2 border-dashed border-slate-500 w-5"></div>
+                                <span class="text-[10px] text-on-surface/70 uppercase font-bold tracking-tighter">Tahmini Projeksiyon</span>
+                            </div>
+                         </div>
+                         <div class="flex items-center gap-2">
+                             <div id="status-pulse" class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></div>
+                             <span id="entropy-severity" class="text-[10px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 tracking-widest">DURUM: OPTIMUM</span>
+                         </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- BottomNavBar (Mobile) -->
+    <nav class="md:hidden bg-[#040D21]/80 backdrop-blur-xl font-['Space_Grotesk'] text-[10px] uppercase tracking-wider border-t border-white/10 shadow-[0_-10px_40px_rgba(0,180,216,0.1)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe rounded-t-2xl">
+        <a asp-controller="Home" asp-action="Dashboard" class="flex flex-col items-center justify-center text-cyan-400 drop-shadow-[0_0_10px_rgba(0,180,216,0.5)] cursor-pointer hover:bg-white/5 transition-all">
+            <span class="material-symbols-outlined mb-1">dashboard</span>
+            <span>Panel</span>
+        </a>
+        <a asp-controller="Home" asp-action="Skorbord" class="flex flex-col items-center justify-center text-slate-500 cursor-pointer hover:bg-white/5 transition-all">
+            <span class="material-symbols-outlined mb-1">leaderboard</span>
+            <span>Skorbord</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 cursor-pointer hover:bg-white/5 transition-all" asp-controller="Home" asp-action="Analizler">
+            <span class="material-symbols-outlined mb-1">analytics</span>
+            <span>Analizler</span>
+        </a>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+            authDomain: "aquanta-88a8b.firebaseapp.com",
+            projectId: "aquanta-88a8b",
+            storageBucket: "aquanta-88a8b.firebasestorage.app",
+            messagingSenderId: "141012428357",
+            appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+            measurementId: "G-3D17C9QRL7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Sunucu taraflı session kontrolü (Proje restart edildiğinde session silinir)
+        const serverSession = '@Context.Session.GetString("IsLoggedIn")';
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user && serverSession === "true") {
+                try {
+                    // Sayfa verilerini backend üzerinden getir
+                    await refreshDashboardData();
+                    
+                    // Verileri her 10 saniyede bir güncelle
+                    setInterval(refreshDashboardData, 10000);
+
+                } catch (error) {
+                    console.error("Dashboard yükleme hatası:", error);
+                } finally {
+                    document.getElementById('loading').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('loading').style.display = 'none';
+                    }, 500);
+                }
+            } else {
+                if (user) await signOut(auth);
+                window.location.href = "/Auth/GirisYap";
+            }
+        });
+
+        window.handleLogout = async function() {
+            if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+                try {
+                    await fetch('/Auth/ClearSession', { method: 'POST' });
+                    await signOut(auth);
+                    window.location.replace("/");
+                } catch (e) {
+                    window.location.replace("/");
+                }
+            }
+        }
+
+        if ('@Context.Session.GetString("IsLoggedIn")' !== "true") {
+            window.location.replace("/Auth/GirisYap");
+        }
+
+        // --- REAL-TIME DATA BINDING (GÖREV 3) ---
+        let liveTrackingChart = null;
+
+        function initApexChart() {
+            const options = {
+                series: [
+                    { name: 'Gerçekleşen', type: 'area', data: [] },
+                    { name: 'Tahmin (Projeksiyon)', type: 'line', data: [] }
+                ],
+                chart: {
+                    height: 300,
+                    type: 'line',
+                    animations: { enabled: true, easing: 'easeinout', dynamicAnimation: { speed: 800 } },
+                    toolbar: { show: false },
+                    zoom: { enabled: false },
+                    background: 'transparent',
+                    foreColor: '#869398'
+                },
+                colors: ['#4cd6fb', '#9ca5bf'],
+                dataLabels: { enabled: false },
+                stroke: {
+                    curve: 'smooth',
+                    width: [4, 3],
+                    dashArray: [0, 8]
+                },
+                fill: {
+                    type: ['gradient', 'solid'],
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.5,
+                        opacityTo: 0.1,
+                        stops: [0, 90, 100]
+                    }
+                },
+                grid: {
+                    borderColor: 'rgba(255,255,255,0.05)',
+                    strokeDashArray: 4,
+                    padding: { left: 20, right: 20 }
+                },
+                xaxis: {
+                    categories: [],
+                    axisBorder: { show: false },
+                    axisTicks: { show: false },
+                    labels: { style: { colors: '#869398', fontSize: '10px', fontWeight: 600 } }
+                },
+                yaxis: {
+                    labels: { 
+                        style: { colors: '#869398', fontSize: '10px', fontWeight: 600 },
+                        formatter: (val) => val ? val.toFixed(0) + " L" : "0 L"
+                    }
+                },
+                legend: { show: false },
+                tooltip: {
+                    theme: 'dark',
+                    x: { show: true },
+                    y: { formatter: (val) => val ? val.toFixed(2) + ' Litre' : '0 Litre' }
+                }
+            };
+
+            liveTrackingChart = new ApexCharts(document.querySelector("#liveTrackingChart"), options);
+            liveTrackingChart.render();
+        }
+
+        async function refreshDashboardData() {
+            try {
+                const response = await fetch('/api/Analytics/GetRealtimeData');
+                if (!response.ok) throw new Error("Veri çekilemedi");
+                
+                const data = await response.json();
+                
+                // 1. Profil Bilgileri
+                if (document.getElementById('user-name-header-global')) 
+                    document.getElementById('user-name-header-global').textContent = data.adSoyad;
+                
+                document.getElementById('welcome-name').textContent = data.adSoyad;
+                document.getElementById('card-account-name').textContent = data.adSoyad;
+                document.getElementById('card-role').textContent = data.rol;
+                document.getElementById('card-limit').textContent = data.gunlukLimit + " L";
+                
+                // 2. Analiz Kartları
+                document.getElementById('detail-total-usage').textContent = data.mevcutToplamTuketim.toFixed(2);
+                document.getElementById('detail-projected-level').textContent = data.gunSonuBeklentisi.toFixed(2);
+                document.getElementById('entropy-kl-val').textContent = data.klSapmasi.toFixed(3);
+                document.getElementById('entropy-pe-val').textContent = data.permutasyon.toFixed(3);
+                
+                // 3. Sistem Durumu & Özet
+                const severityEl = document.getElementById('entropy-severity');
+                const pulseEl = document.getElementById('status-pulse');
+                severityEl.textContent = "DURUM: " + data.sistemDurumu.toUpperCase();
+                document.getElementById('card-status-desc').textContent = data.yzAnalizOzeti;
+                
+                if (data.sistemDurumu === "Kritik" || data.sistemDurumu === "Dikkat") {
+                    severityEl.className = "text-[10px] font-black px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 tracking-widest";
+                    pulseEl.className = "w-2 h-2 bg-red-500 rounded-full animate-ping";
+                } else {
+                    severityEl.className = "text-[10px] font-black px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 tracking-widest";
+                    pulseEl.className = "w-2 h-2 bg-emerald-500 rounded-full animate-ping";
+                }
+
+                // 4. Gamification / Tasarruf Widgetları (GÖREV 3)
+                const formatLitre = (val) => new Intl.NumberFormat('tr-TR').format(Math.round(val));
+                
+                document.getElementById('leadership-katki').textContent = `Bugün Isparta liderliğine katkın: +${formatLitre(data.gunlukLiderlikKatkisiLitre)} Litre`;
+                document.getElementById('monthly-saving-val').textContent = `${formatLitre(data.aylikTasarrufLitre)} L`;
+                document.getElementById('profit-water-val').textContent = `${formatLitre(data.aylikTasarrufLitre * 0.12)} L`; // Kar simülasyonu
+                
+                const growthEl = document.getElementById('monthly-growth-perc');
+                growthEl.textContent = `${data.gecenAyaGoreArtisYuzde > 0 ? '+' : ''}${data.gecenAyaGoreArtisYuzde}%`;
+                
+                // Radial Bar Güncelleme (SVG dashoffset)
+                const radialBar = document.getElementById('saving-radial-bar');
+                if (radialBar) {
+                    const circumference = 283;
+                    const offset = circumference - (circumference * data.aylikTasarrufHedefiYuzdesi / 100);
+                    radialBar.style.strokeDashoffset = offset;
+                }
+
+                // 5. ApexCharts Güncelleme
+                if (!liveTrackingChart) initApexChart();
+                
+                liveTrackingChart.updateSeries([
+                    { name: 'Gerçekleşen', data: data.chartData.actual },
+                    { name: 'Tahmini Projeksiyon', data: data.chartData.projected }
+                ]);
+
+                if (liveTrackingChart.w.config.xaxis.categories.length === 0) {
+                    liveTrackingChart.updateOptions({
+                        xaxis: { categories: data.chartData.labels }
+                    });
+                }
+
+                // 5. Son Aktiviteler (GÖREV 3)
+                const tableBody = document.getElementById('activities-table-body');
+                if (tableBody) {
+                    if (data.sonAktiviteler && data.sonAktiviteler.length > 0) {
+                        tableBody.innerHTML = ''; // Temizle
+                        data.sonAktiviteler.forEach(act => {
+                            const row = `
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
+                                    <td class="px-container-padding py-4 text-on-surface/70 font-medium">${act.tarihSaat}</td>
+                                    <td class="px-container-padding py-4 flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:bg-primary/20 transition-all">
+                                            <span class="material-symbols-outlined text-primary text-lg">${act.icon}</span>
+                                        </div>
+                                        <span class="font-bold">${act.kategori}</span>
+                                    </td>
+                                    <td class="px-container-padding py-4">
+                                        <span class="text-primary font-black drop-shadow-[0_0_8px_rgba(76,214,251,0.4)]">+${act.tuketim} L</span>
+                                    </td>
+                                    <td class="px-container-padding py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                            ${act.durum}
+                                        </span>
+                                    </td>
+                                </tr>
+                            `;
+                            tableBody.innerHTML += row;
+                        });
+                    } else {
+                        tableBody.innerHTML = `
+                            <tr>
+                                <td colspan="4" class="px-container-padding py-10 text-center">
+                                    <div class="flex flex-col items-center gap-2 text-on-surface-variant/50">
+                                        <span class="material-symbols-outlined text-4xl">info</span>
+                                        <p class="text-sm font-medium">Henüz bir tüketim aktivitesi bulunmuyor.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                }
+
+            } catch (err) {
+                console.error("Dashboard refresh error:", err);
+            }
+        }
+    </script>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-container" class="fixed bottom-6 right-6 z-[100] flex flex-col items-end">
+        <div id="chatbot-window" class="hidden mb-4 w-80 h-96 bg-slate-900/90 backdrop-blur-xl border border-white/10 rounded-2xl flex flex-col overflow-hidden transition-all duration-300 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+            <div class="bg-cyan-500/20 p-3 flex justify-between items-center border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-cyan-400">robot_2</span>
+                    <span class="font-bold text-sm text-cyan-300">AQUANTA Asistan</span>
+                </div>
+                <button onclick="window.toggleChatbot()" class="text-slate-400 hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+            <div id="chatbot-messages" class="flex-1 p-3 overflow-y-auto flex flex-col gap-3 font-body-md text-sm text-white">
+                <div class="bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-white/5 text-white">
+                    Merhaba! Size nasıl yardımcı olabilirim?
+                </div>
+            </div>
+            <div class="p-3 border-t border-white/10 bg-black/40 flex gap-2">
+                <input type="text" id="chatbot-input" placeholder="Mesajınızı yazın..." class="flex-1 !bg-[#020813] !text-white border border-white/10 rounded-full px-3 py-1.5 text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400" onkeypress="window.handleChatKeyPress(event)" />
+                <button onclick="window.sendChatMessage()" class="bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/40 transition-colors p-1.5 rounded-full flex items-center justify-center border border-cyan-500/30">
+                    <span class="material-symbols-outlined text-sm">send</span>
+                </button>
+            </div>
+        </div>
+        <button onclick="window.toggleChatbot()" class="bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] w-14 h-14 rounded-full flex items-center justify-center text-[#001f27] shadow-[0_0_15px_rgba(0,180,216,0.4)] hover:shadow-[0_0_25px_rgba(0,180,216,0.6)] hover:scale-105 transition-all">
+            <span class="material-symbols-outlined text-2xl">chat</span>
+        </button>
+    </div>
+
+    <script>
+        window.toggleChatbot = function() {
+            const chatWindow = document.getElementById('chatbot-window');
+            if (chatWindow) chatWindow.classList.toggle('hidden');
+        };
+
+        window.handleChatKeyPress = function(e) {
+            if (e.key === 'Enter') {
+                window.sendChatMessage();
+            }
+        };
+
+        window.sendChatMessage = async function() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatbot-messages');
+
+            const userMsgDiv = document.createElement('div');
+            userMsgDiv.className = 'bg-cyan-500/20 p-2 rounded-lg rounded-tr-none self-end max-w-[85%] border border-cyan-500/30 text-white';
+            userMsgDiv.textContent = message;
+            messagesContainer.appendChild(userMsgDiv);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'chatbot-typing';
+            typingDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start border border-white/5 text-xs text-slate-300';
+            typingDiv.textContent = 'Yazıyor...';
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            try {
+                const response = await fetch('/api/Chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('chatbot-typing')?.remove();
+                    const botMsgDiv = document.createElement('div');
+                    botMsgDiv.className = 'bg-surface-container-high/80 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-white/5 whitespace-pre-wrap text-white';
+                    botMsgDiv.textContent = data.answer;
+                    messagesContainer.appendChild(botMsgDiv);
+                } else {
+                    throw new Error('Server error');
+                }
+            } catch (error) {
+                document.getElementById('chatbot-typing')?.remove();
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-red-500/20 p-2 rounded-lg rounded-tl-none self-start max-w-[85%] border border-red-500/30 text-xs text-red-200';
+                errorDiv.textContent = 'Bağlantı hatası oluştu.';
+                messagesContainer.appendChild(errorDiv);
+            }
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        };
+    </script>
+</body>
+</html>

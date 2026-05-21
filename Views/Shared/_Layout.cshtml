@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AQUANTA</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#3d465d",
+                        "tertiary-fixed": "#d9e2fe",
+                        "surface": "#040d21",
+                        "on-tertiary-container": "#323b51",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "inverse-primary": "#00677d",
+                        "surface-bright": "#303a46",
+                        "on-tertiary-fixed": "#121b30",
+                        "secondary-container": "#00a7c0",
+                        "on-primary": "#003642",
+                        "surface-container-low": "#0b1527",
+                        "on-secondary-fixed": "#001f25",
+                        "surface-container-highest": "#2b3641",
+                        "error-container": "#93000a",
+                        "background": "#040d21",
+                        "outline": "#869398",
+                        "secondary": "#58d6f1",
+                        "on-secondary-container": "#003640",
+                        "surface-container-lowest": "#050f19",
+                        "surface-variant": "#2b3641",
+                        "on-tertiary": "#273046",
+                        "surface-container-high": "#202b36",
+                        "primary": "#4cd6fb",
+                        "secondary-fixed": "#a7edff",
+                        "tertiary": "#bdc6e1",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "surface-container": "#16212b",
+                        "surface-dim": "#040d21",
+                        "on-error": "#690005",
+                        "on-primary-container": "#00414f",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "on-background": "#d8e3f2",
+                        "primary-fixed-dim": "#4cd6fb",
+                        "inverse-on-surface": "#27313c",
+                        "inverse-surface": "#d8e3f2",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3d494d",
+                        "on-secondary": "#00363f",
+                        "on-primary-fixed": "#001f27",
+                        "error": "#ffb4ab",
+                        "on-surface": "#d8e3f2",
+                        "primary-container": "#00b4d8",
+                        "tertiary-container": "#9ca5bf",
+                        "tertiary-fixed-dim": "#bdc6e1",
+                        "primary-fixed": "#b3ebff",
+                        "surface-tint": "#4cd6fb",
+                        "on-surface-variant": "#bcc9ce"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "unit": "8px",
+                        "container-padding": "24px",
+                        "stack-sm": "12px",
+                        "gutter": "16px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "h3": ["Space Grotesk"],
+                        "h2": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "h1": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "h3": ["24px", { "lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500" }],
+                        "h2": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Utilities for Glow Effects */
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(0, 180, 216, 0.3);
+        }
+
+        .glow-cyan-intense {
+            box-shadow: 0 0 30px rgba(0, 180, 216, 0.5);
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 15px rgba(0, 180, 216, 0.5);
+        }
+
+        /* Mask for the background image */
+        .bg-image-mask {
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-x-hidden selection:bg-primary-container/30 selection:text-primary relative">
+    <div class="fixed top-0 left-0 w-full h-[100vh] -z-20 overflow-hidden pointer-events-none">
+        <img alt="Serene lake at night" class="w-full h-full object-cover object-top opacity-50 bg-image-mask" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCmDlNrFzISFvT4bRGKNE67a_91lrcdi1XDfx-pqAKf7bdnFGoeijz3ZJlyB_amQQouBlH0RmFguAKsU61UaUGM4mbKVF8lLKcpsZQ8EnEsNAteGvzBbBap-_rBOnwe6VGEsL9PxBWYqEi_IOgJoIy6QPjCpK0QS7wmx0V3y8TFlzhxYwy9UBx_UTZir5vALtVWpGxlf387gofXvh_Nypo96D8cB_J_qnUp_dtlvg1-NntNT02E8Id-jkByPxyd2Wbwevzz11bsmQ" />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#040D21]/40 via-[#040D21]/80 to-[#040D21]"></div>
+    </div>
+
+    <nav class="bg-slate-950/40 backdrop-blur-md fixed top-0 w-full z-50 border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div class="flex justify-between items-center px-8 w-full max-w-7xl mx-auto font-['Space_Grotesk'] tracking-wide py-3">
+            <a id="main-logo-link" class="hover:scale-[1.02] active:scale-95 transition-transform" asp-controller="Home" asp-action="Index">
+                <img alt="AQUANTA Logo" class="h-12 w-auto object-contain transition-all duration-300 drop-shadow-[0_0_15px_rgba(76,214,251,0.4)]" src="/img/logo.png" />
+            </a>
+            <ul class="hidden md:flex items-center gap-8">
+                @if (Context.Session.GetString("IsLoggedIn") == "true")
+                {
+                    <li><a class="text-slate-300 hover:text-white transition-colors duration-300" asp-controller="Home" asp-action="Dashboard">Panel</a></li>
+                    <li><a class="text-cyan-400 border-b-2 border-cyan-400 pb-1 hover:text-cyan-300 transition-colors duration-300" asp-controller="Home" asp-action="Skorbord">Skorbord</a></li>
+                    <li><a class="text-slate-300 hover:text-white transition-colors duration-300" asp-controller="Home" asp-action="Analizler">Analizler</a></li>
+                    <li><a class="text-slate-300 hover:text-white transition-colors duration-300" asp-controller="Home" asp-action="Kayitlar">Kayıtlar</a></li>
+                }
+                else
+                {
+                    <li><a class="text-slate-300 hover:text-white transition-colors hover:glow-cyan-400/20 duration-300" asp-controller="Home" asp-action="Index" asp-fragment="roller">Roller</a></li>
+                    <li><a class="text-slate-300 hover:text-white transition-colors hover:glow-cyan-400/20 duration-300" asp-controller="Home" asp-action="Hakkimizda">Hakkımızda</a></li>
+                }
+            </ul>
+            <div id="auth-buttons" class="hidden md:flex items-center gap-4">
+                <a asp-controller="Auth" asp-action="GirisYap" class="px-6 py-2 rounded-full border border-primary-container text-primary-container font-label-caps text-label-caps hover:bg-primary-container/10 transition-colors duration-300">
+                    Giriş Yap
+                </a>
+                <a asp-controller="Auth" asp-action="KayitOl" class="px-6 py-2 rounded-full bg-gradient-to-r from-[#00B4D8] to-[#48CAE4] text-on-primary font-label-caps text-label-caps glow-cyan hover:glow-cyan-intense hover:scale-[1.02] active:scale-95 transition-all duration-300">
+                    Kayıt Ol
+                </a>
+            </div>
+            <button class="md:hidden text-cyan-400 hover:text-white transition-colors">
+                <span class="material-symbols-outlined" style="font-size: 28px;">menu</span>
+            </button>
+        </div>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCA6Nh7hT87W68OP1T2FXG_H2P1aSWWznE",
+            authDomain: "aquanta-88a8b.firebaseapp.com",
+            projectId: "aquanta-88a8b",
+            storageBucket: "aquanta-88a8b.firebasestorage.app",
+            messagingSenderId: "141012428357",
+            appId: "1:141012428357:web:b3c5e4bb35dd5acb08a52c",
+            measurementId: "G-3D17C9QRL7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        onAuthStateChanged(auth, (user) => {
+            const logoLink = document.getElementById('main-logo-link');
+            const authButtons = document.getElementById('auth-buttons');
+            const serverSession = '@Context.Session.GetString("IsLoggedIn")';
+
+            if (user && serverSession === "true") {
+                // Giriş yapılmışsa
+                logoLink.href = "/Home/Dashboard";
+                if (authButtons) {
+                    authButtons.innerHTML = `
+                        <a href="/Home/Dashboard" class="px-6 py-2 rounded-full border border-primary-container text-primary-container font-label-caps text-label-caps hover:bg-primary-container/10 transition-colors duration-300">
+                            Panel
+                        </a>
+                        <button onclick="handleLogout()" class="text-cyan-400 hover:bg-cyan-500/10 hover:text-cyan-300 transition-all p-2 rounded-full flex items-center justify-center">
+                            <span class="material-symbols-outlined">logout</span>
+                        </button>
+                    `;
+                }
+            } else {
+                // Giriş yapılmamışsa veya session yoksa
+                logoLink.href = "/";
+                if (user && serverSession !== "true") {
+                    // Firebase var ama sunucu session yoksa temizle
+                    signOut(auth);
+                }
+            }
+        });
+
+        window.handleLogout = async function() {
+            if(confirm("Çıkış yapmak istediğinize emin misiniz?")) {
+                try {
+                    await fetch('/Auth/ClearSession', { method: 'POST' });
+                    await signOut(auth);
+                    // Tarayıcı geçmişini temizlemek için replace kullan
+                    window.location.replace("/");
+                } catch (e) {
+                    window.location.replace("/");
+                }
+            }
+        }
+    </script>
+
+    @RenderBody()
+
+    <footer class="bg-slate-950 w-full border-t border-white/5 py-12 mt-24 relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-8 gap-6 font-['Space_Grotesk'] text-sm uppercase tracking-widest text-cyan-500">
+            <div class="text-xl font-bold text-cyan-400 opacity-80 hover:opacity-100 transition-opacity">
+                <a asp-controller="Home" asp-action="Index">
+                    <img alt="AQUANTA Logo" class="h-12 w-auto object-contain opacity-80 hover:opacity-100 transition-all duration-300" src="/img/logo.png" />
+                </a>
+            </div>
+            <div class="text-slate-500 text-center md:text-left normal-case text-xs tracking-normal">© 2026 AQUANTA. Geleceğin su izini bugünden takip edin.</div>
+            <div class="flex gap-6">
+                <a class="text-slate-500 hover:text-cyan-300 transition-colors" href="#">Gizlilik</a>
+                <a class="text-slate-500 hover:text-cyan-300 transition-colors" href="#">Kullanım Şartları</a>
+                <a class="text-slate-500 hover:text-cyan-300 transition-colors" href="#">İletişim</a>
+            </div>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
